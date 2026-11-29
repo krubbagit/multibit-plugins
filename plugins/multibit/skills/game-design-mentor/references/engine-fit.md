@@ -1,0 +1,53 @@
+# Engine fit: mapping a vision onto MultiBit
+
+Use this table while brainstorming. For exact rules, call `search_config_docs` (it works without a game). If the
+engine docs and this page disagree, the docs win.
+
+## What MultiBit is
+
+A browser game engine built from **components** (resources) that live in **inventories** (the player's bag, or a
+location), changed by **actions** (workflows) with rules (specs).
+
+- The world is a set of **locations**: point-and-click scenes with a background and placed items. The player moves
+  between them with travel buttons.
+- Time is **real-time** (actions take seconds and factories loop, with up to 24 h of catch-up when the player returns)
+  or **turn-based** (actions take turns). The choice is per game.
+- **Stories** are narrated cut-scenes: images, text, voice-over, music and particle effects.
+- A **HUD** shows counters, progress bars and buttons. The design is up to the game.
+
+## Good fits
+
+| The user wants… | MultiBit pieces |
+|---|---|
+| Things that produce over time, upgrades, "number goes up" | Factory + looping Produce; Research gates the tiers; buffs on research and achievements (`concept.idle-clicker-patterns`) |
+| Gathering and crafting | Harvestable nodes (Harvest) → Materials → Recipe (Craft) |
+| Buying and selling, a shop | Currency + Buy/Sell; shop stock on a location |
+| Exploring places | Locations + Navigation (travel buttons); locks via required items on the travel |
+| Characters to talk to | Interactable with a story (PlayStory/Open); Lore for dialogue lines |
+| Quests and goals | Quest + Complete (required items/stats), Achievements, Tracking meters on the HUD |
+| Turn-based fights | Enemy + Agro/CombatMove; gear, skills, stats (Health, XP), loot on defeat |
+| Character growth | Skills (Learn), stats and buffs, gear with attributes, character classes |
+| Randomness and loot | weighted outputs, chance, loot boxes |
+| A narrative adventure | Stories on locations and interactables; locations unlocked by story or quest items |
+| A win or an ending | a final Quest whose Complete awards an ending story |
+
+## Weak or no fit (offer an alternative)
+
+| The user wants… | Why it does not fit | Nearest MultiBit way to the same feeling |
+|---|---|---|
+| Real-time action, platforming, shooting, physics, reflex play | no movement or physics simulation; play is clicks on items | Turn-based combat with gear and skills; timed actions and cooldowns create tension |
+| Free movement around a map | scenes are fixed point-and-click places | Many small locations linked by travel; a world map of nodes |
+| Multiplayer, trading between players, leaderboards | single-player games | A rival or market simulated with NPC shops; personal goals and achievements |
+| Huge numbers (idle games past billions) | quantities stop at about 2.1 billion | Tier conversions (1,000 Watts → 1 Megawatt); prestige by research tiers |
+| Deep branching dialogue trees | stories are linear cut-scenes | Choices as separate interactables or items; branch by which quest item the player holds |
+| Procedural worlds | the world is authored | Random node types and weighted loot add variety inside authored places |
+| Precise per-pixel animation | stories animate with keyframes; scenes are static art | Story cut-scenes with keyframes and particles for big moments |
+
+Never say "MultiBit can't do that" without checking. If unsure, search the engine docs first, and say what you
+checked. When something is truly missing and the user cares, offer feedback (`feedback.md`).
+
+## Choosing a starting point
+
+- A **template** (`list_templates`) gets a playable game in one step. Good for people who want to learn by changing
+  something.
+- A **blank game** (a start location and a player) suits a clear original idea. The ladder starts from rung 1.
