@@ -67,8 +67,8 @@ up where this one stopped. Your game is saved in your MultiBit account, not in t
 
 AI work in MultiBit is counted in credits, shared with the AI features inside the MultiBit app. Chat, pictures, voices
 and sounds use credits; reading your game does not. Claude generates art, voices or sounds only when you ask for them in the chat. See
-**Profile** at https://app.multibit.games/profile for your credits. Limits include 3 new games per 24 hours and
-3000 credits per day.
+**Profile** at https://app.multibit.games/profile for your credits. A new account starts with 25000 credits; a picture
+costs 330. Limits include 3 new games per 24 hours and 10000 credits per day.
 
 ## Disconnect
 
@@ -87,6 +87,8 @@ plugin or connector in Claude also ends the connection.
 
 ## Learn more
 
+- Build games with Claude, the illustrated guide to this plugin: https://multibit.games/docs/war-table/guides/build-games-with-claude/
+- Every tool the plugin can use: https://multibit.games/docs/war-table/guides/connect-the-full-studio/
 - The Maker's Atlas, MultiBit's guide for designers: https://multibit.games/docs/
 - Your first quest, a 10-minute tour of an example game: https://multibit.games/docs/start-here/your-first-quest/
 - Privacy: https://multibit.games/privacy.html
