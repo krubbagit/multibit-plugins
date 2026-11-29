@@ -87,8 +87,8 @@ plugin or connector in Claude also ends the connection.
 
 ## Learn more
 
-- Build games with Claude, the illustrated guide to this plugin: https://multibit.games/docs/war-table/guides/build-games-with-claude/
-- Every tool the plugin can use: https://multibit.games/docs/war-table/guides/connect-the-full-studio/
+- Connect Claude, the illustrated guide to this plugin: https://multibit.games/docs/war-table/guides/connect-claude/
+- Every tool the plugin can use, credits and limits: https://multibit.games/docs/war-table/guides/connect-an-ai-app/
 - The Maker's Atlas, MultiBit's guide for designers: https://multibit.games/docs/
 - Your first quest, a 10-minute tour of an example game: https://multibit.games/docs/start-here/your-first-quest/
 - Privacy: https://multibit.games/privacy.html
