@@ -27,14 +27,17 @@ connect.
 
 ## What you can build
 
-MultiBit is a browser game engine. With this plugin Claude can start a game for you (blank, or from a template), then
-design and change it in conversation, and give you a playtest link.
+MultiBit is a browser game engine. With this plugin you skip the learning curve: describe your idea and Claude turns it
+into a playable game (blank, or from a template), then keeps building it with you in conversation. It does the grunt work
+(components, actions and rules, locations and what is in them, skill trees, quests), checks for dead ends, quests that
+can never be completed and balance problems, and gives you a playtest link. It can add placeholder art and audio when you
+ask.
 
-- **Idle and clicker games:** factories that produce on their own, offline catch-up, upgrades and milestone bonuses.
+- **Story-driven narrative games:** point-and-click scenes and locations, interactable characters, story sequences with
+  pictures, text, audio and particle effects, and a HUD you lay out yourself.
+- **RPG adventures:** characters, gear, skills and classes, enemies and turn-based combat, quests and achievements, loot boxes.
 - **Tycoon and crafting economies:** currencies, materials, recipes, shops and vendors, research that unlocks more.
-- **RPGs:** characters, gear, skills and classes, enemies and turn-based combat, quests and achievements, loot boxes.
-- **Story-driven adventures:** point-and-click scenes and locations, interactable characters, narrated stories with
-  AI-generated art, voice-over and particle effects, and a HUD you lay out yourself.
+- **Idle and clicker games:** factories that produce on their own, offline catch-up, upgrades and milestone bonuses.
 
 Sign in with Google or with email. New accounts can create up to 3 games a day.
 
