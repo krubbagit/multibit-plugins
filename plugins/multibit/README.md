@@ -29,7 +29,7 @@ connect.
 
 MultiBit is a browser game engine. With this plugin you skip the learning curve: describe your idea and Claude turns it
 into a playable game (blank, or from a template), then keeps building it with you in conversation. It does the grunt work
-(components, actions and rules, locations and what is in them, skill trees, quests), checks for dead ends, quests that
+(components, actions and rules, locations and what is in them, skill trees, quests), can check for dead ends, quests that
 can never be completed and balance problems, and gives you a playtest link. It can add placeholder art and audio when you
 ask.
 

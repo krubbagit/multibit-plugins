@@ -1,7 +1,7 @@
 {
   "name": "multibit",
   "version": "0.3.1",
-  "description": "Build and run your own games with Claude. MultiBit is a browser game engine for story-driven narrative games and point-and-click adventures, RPG adventures with quests and combat, tycoon and crafting economies, and even simple idle and clicker games: scenes and locations, resources and recipes, shops, skills, quests, enemies, HUDs and story sequences. Describe your idea and Claude turns it into a playable game, then keeps building it with you in conversation: it creates the components, rules, locations and quests, checks for dead ends, uncompletable quests and balance problems, and a game design mentor coaches you on what to build next. Placeholder art and audio on request. Sign in with Google or email and playtest in your browser.",
+  "description": "Build and run your own games with Claude. MultiBit is a browser game engine for story-driven narrative games and point-and-click adventures, RPG adventures with quests and combat, tycoon and crafting economies, and even simple idle and clicker games: scenes and locations, resources and recipes, shops, skills, quests, enemies, HUDs and story sequences. Describe your idea and Claude turns it into a playable game, then keeps building it with you in conversation: it creates the components, rules, locations and quests, can check for dead ends, uncompletable quests and balance problems, and a game design mentor coaches you on what to build next. Placeholder art and audio on request. Sign in with Google or email and playtest in your browser.",
   "icon": "./logo.png",
   "author": {
     "name": "MultiBit"
