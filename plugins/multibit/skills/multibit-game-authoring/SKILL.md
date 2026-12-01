@@ -105,11 +105,15 @@ Choices are made through Game Chat proposals, never by editing config directly.
    beat numbers and choice numbers of the story you will change.
 2. Ask Game Chat (`send_game_message`) in plain words for the branch, for example "On beat 3 of Crossroads add a choice 'Ask about the key'
    that leads to a new story". It proposes `createStoryPlaceholder` (a new empty story, named from the choice label) plus
-   `addStoryChoice` in one compound. Changing or removing a choice names the choice as `get_story` printed it.
+   `addStoryChoice` in one compound. To change or remove a choice, read `get_story` first and put the beat number, the choice number
+   and the choice's current target and label in your message ("on beat 3, choice 2, now 'Ask about the key' leading to rsc#143712,
+   relabel it ..."); plain words like "change the second answer" get a clarifying question instead of a proposal.
 3. Check the proposal's diff, then `decide_proposal`. At most 6 choices per beat; nextStory and travel work only on a Choose One beat,
    and the beat's type is never switched for you (that is the story editor). A removed choice leaves the story it led to in place.
-4. The placeholder stays empty and unreachable if you stop here: fill it later with `writeStory` / `editStoryText` and check
-   `get_story_graph` for stories nobody links to.
+4. The placeholder stays empty and unreachable if you stop here: fill it with `writeStory` on its rsc# (ask for the beats and, on the
+   LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
+   `editStoryText`, and check `get_story_graph` for stories nobody links to. Rewriting a story that has choices keeps them only if the
+   new beats reproduce the same targets; otherwise the step is refused.
 
 ### Particles in stories
 
