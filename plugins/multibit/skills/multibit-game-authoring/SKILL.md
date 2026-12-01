@@ -68,6 +68,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 | One component's full raw JSON | `get_component_config` |
 | How does the engine work / authoring rules (works without a game) | `search_config_docs` |
 | A story, exactly | `get_story`; all stories: `list_stories` |
+| How a game's stories link (branching dialogs: which choice leads where, dead ends, orphans, placeholders) | `get_story_graph` (whole game, or `root` + `depth` for one neighbourhood) |
 | Particle presets and what each knob does (add and edit particle layers through Game Chat proposals) | `list_particle_presets`, `describe_particle_effect` |
 | See a story's frames (particles, before or after applying a proposal): 2-3 links at chosen times; after any particle change, open each link and compare the frame with the user's words; at most 3 tweak rounds | `preview_story` |
 | Every exact mention of a word | `search_story_text` |
@@ -94,6 +95,25 @@ was ambiguous. After a run of changes, summarize what was applied in a few lines
 **Writes that skip the proposal step** (apply immediately; ask first): `create_design_card`,
 `update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`.
 Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
+
+### Branching dialogs
+
+A choice beat offers the player buttons; a **nextStory** choice leads to another story, **travel** to a place, **award** gives a component.
+Choices are made through Game Chat proposals, never by editing config directly.
+
+1. Read first: `get_story_graph` for the shape of the whole game (or `root` + `depth` for one neighbourhood), `get_story` for the
+   beat numbers and choice numbers of the story you will change.
+2. Ask Game Chat (`send_game_message`) in plain words for the branch, for example "On beat 3 of Crossroads add a choice 'Ask about the key'
+   that leads to a new story". It proposes `createStoryPlaceholder` (a new empty story, named from the choice label) plus
+   `addStoryChoice` in one compound. To change or remove a choice, read `get_story` first and put the beat number, the choice number
+   and the choice's current target and label in your message ("on beat 3, choice 2, now 'Ask about the key' leading to rsc#143712,
+   relabel it ..."); plain words like "change the second answer" get a clarifying question instead of a proposal.
+3. Check the proposal's diff, then `decide_proposal`. At most 6 choices per beat; nextStory and travel work only on a Choose One beat,
+   and the beat's type is never switched for you (that is the story editor). A removed choice leaves the story it led to in place.
+4. The placeholder stays empty and unreachable if you stop here: fill it with `writeStory` on its rsc# (ask for the beats and, on the
+   LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
+   `editStoryText`, and check `get_story_graph` for stories nobody links to. Rewriting a story that has choices keeps them only if the
+   new beats reproduce the same targets; otherwise the step is refused.
 
 ### Particles in stories
 
