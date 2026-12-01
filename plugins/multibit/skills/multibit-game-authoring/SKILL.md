@@ -100,6 +100,12 @@ Never approve a proposal the user has not seen or asked you to approve.
   `draft_art_style` / `save_art_style` when the user asks for a style.
 - `generate_image` (or `revise_image` from an existing URL) makes a **candidate**; nothing changes until
   `apply_image` with **both** `imageUrl` and `mediaUploadId`.
+- **Changing a picture an entity already has** (a tweak, a restyle, "make it match the scene"): use
+  `regenerate_component_image` with the user's `change`. It edits the current picture (sent as the reference), so the
+  subject stays what it was. Never rebuild a prompt from the component's name with `generate_image`: that paints a
+  different picture (a ruined foundation came back as a whole building that way). `mode: "fresh"` only when the user
+  asks to start over. `get_component_image` shows the stored description of the current picture; `apply_image` keeps it
+  up to date.
 - For a scene item (building, stall, NPC) pass `sceneLocation` so it matches the location's background.
 - Characters: a Character design card can hold a **reference image**. Before generating a character, `list_character_images`
   and reuse a kept image that fits (match on its desc and prompt).
@@ -116,7 +122,7 @@ Never approve a proposal the user has not seen or asked you to approve.
 ## 5. Voice-overs and sound
 
 **The explicit-generation rule (applies to every tool that says "Costs AI credit"):** `generate_voice_over`,
-`design_character_voice`, `generate_sound`, `generate_image` and `revise_image` spend the user's AI credit. Call one only when the user asked, in this chat,
+`design_character_voice`, `generate_sound`, `generate_image`, `revise_image` and `regenerate_component_image` spend the user's AI credit. Call one only when the user asked, in this chat,
 for that specific generation, one at a time. Never generate on your own initiative, to "finish the job", for several
 targets in a row or to test something. Writing a sound description or choosing a voice is free; offer it, and generate
 only when asked.
@@ -154,6 +160,28 @@ Voice-overs:
 - `open_game` (`edit` or `play`) returns a one-click link that opens the game. The link's code works once
   and expires after 10 minutes; ask for a new one rather than reusing it.
 - `get_playtest_url` returns the game-details link.
+
+## Permission prompts from the app
+
+The app the user is chatting in (Claude, ChatGPT, Gemini) may stop and ask them before you call a MultiBit tool, for
+example "Let Gemini use Generate image (AI)?" or "Allow Send Game Chat message?". Users find this confusing the first time,
+so explain it before they have to ask.
+
+- **What it is:** the app asking whether you may call that one MultiBit tool, named by its title. It is not MultiBit asking,
+  and it is not the app's own image generator: an "(AI)" tool runs on MultiBit's servers, uses the game's art style and saves the
+  result to the game's media library, and it charges MultiBit AI credit, not the app's. Read-only tools usually run without a
+  prompt; tools that change the game or generate something usually ask.
+- **Say it up front:** before the first tool in a chat that changes the game or has "(AI)" in its title, tell the user in one
+  line that their app may ask permission to use that MultiBit tool and what it will do, e.g. "Your app will ask to let me use
+  MultiBit's Generate image (AI) tool: it makes one candidate image in your art style and uses a little AI credit."
+- **If they ask what the options mean:** allowing once covers this one call; always allowing stops the app asking for that tool
+  only (they can undo it in the app's connector settings); not allowing cancels this call, and nothing changes or is spent.
+- **Never** ask the user to choose always allow, and never treat an allowed prompt as a request: the explicit-generation rule in
+  section 5 still decides when you may generate.
+- **If they decline:** say nothing was changed or spent, ask what they want instead, and do not call the tool again unasked.
+- **Game art comes from MultiBit's tools.** Make images with `generate_image` / `revise_image`, not with the app's own image
+  generation: MultiBit's tools keep the art style, the scene and character references, and the library record. If the user wants
+  to use an image they made elsewhere, they upload it in Admin Chat or the in-game image widget; MCP cannot upload.
 
 ## Limits
 
