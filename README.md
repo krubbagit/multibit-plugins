@@ -9,7 +9,7 @@ idea to a game you can play.
 - **RPGs:** characters, gear, skills, enemies and turn-based combat, quests and loot.
 - **Story adventures:** point-and-click scenes, characters to talk to, narrated stories.
 
-Claude builds the game with you, one small playable piece at a time, makes the art, voice-overs and sounds when you ask, and gives
+Claude builds the game with you, one small playable piece at a time, adds placeholder art as it builds if you want it, makes voice-overs and sounds when you ask, and gives
 you a link to play it in your browser.
 
 ## Install
@@ -66,9 +66,16 @@ up where this one stopped. Your game is saved in your MultiBit account, not in t
 ## Credits and limits
 
 AI work in MultiBit is counted in credits, shared with the AI features inside the MultiBit app. Chat, pictures, voices
-and sounds use credits; reading your game does not. Claude generates art, voices or sounds only when you ask for them in the chat. See
-**Profile** at https://app.multibit.games/profile for your credits. A new account starts with 25000 credits; a picture
-costs 330. Limits include 3 new games per 24 hours and 10000 credits per day.
+and sounds use credits; reading your game does not. The first time there is something to draw, Claude asks whether MultiBit
+should make placeholder art and sound for you. With it on, Claude adds placeholder pictures as it builds, and makes
+voice-overs and sounds when you ask (or as it builds, if you tell the mentor to). You can change your answer at any time on
+**Profile** at https://app.multibit.games/profile, where you also see your credits. Claude tells you once when you are down
+to about your last 10%; Game Chat keeps working after credits run out. A new account starts with 25000 credits; a picture
+costs 330. Limits include 3 new games per 24 hours, 60 Game Chat turns and 60 generations an hour, and 100000 credits per day.
+
+Building a game takes many tool calls. If Claude asks before each one, choose **Always allow** for the MultiBit tools so a
+build runs without interruptions. Claude approves the build assistant's proposals that do what you asked, and checks with
+you when it is not sure.
 
 ## Disconnect
 

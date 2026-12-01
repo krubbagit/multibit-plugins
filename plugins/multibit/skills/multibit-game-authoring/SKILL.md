@@ -43,6 +43,22 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
   keep using the same `gameConfigId` for a thread you started.
 - Every result names its game on the first line. Name the game (name and id) when you report back.
 
+## 1b. The AI generation setting
+
+`get_project_state` shows the user's AI generation setting (on the full tool set; the directory connection has no AI media tools).
+
+- **Not asked yet:** before the first image, sound or voice-over, ask once, in these words: "We can generate placeholder image and
+  sound assets for you to help you get play testing faster. Do you want to enable this? You can change this at any time from
+  your profile page." Save the answer with `set_ai_preference`. Don't ask before there is something to generate.
+- **On:** give what you build placeholder art as you go (`generate_image`, then `apply_image`), without asking for each image.
+  Sound effects and voice-overs are less needed for a first playable: make them when the user asks, or automatically when their
+  mentor preferences say so (for example "Sound and voice: make them as you build").
+- **Off:** generate nothing. Build with the component icons and labels; if the user asks for art, say they can turn AI generation
+  on from their profile page.
+- **Credits are not a topic.** Don't mention costs, prices or balances. A tool result or `get_project_state` says when credits are
+  low (10% or less left) or used up; tell the user once, in one line, with the profile page. Game Chat keeps working when
+  credits run out; only images, voice-overs and sound stop.
+
 ## 2. Read before you change
 
 | Question | Tool |
@@ -65,15 +81,19 @@ sample, not everything.
 
 1. `send_game_message` with the change in plain words (omit `chatSessionId` to start a thread, pass the
    returned id to continue it). It is a live LLM turn.
-2. If it returns a proposal, show the user what it will do, then call `decide_proposal`:
-   `Approve` (records **and applies** it), `RequestChanges`, or `Reject` (needs a comment).
+2. If it returns a proposal, check it against what the user asked, then call `decide_proposal`:
+   `Approve` (records **and applies** it), `RequestChanges` (ask Game Chat to fix it), or `Reject` (needs a comment).
    A proposal that failed validation still has an id; decide it rather than leaving it open.
 3. Only on a partial apply: `apply_remaining`, or `bind_step` to mark a step done with an existing entity.
 
-Never approve a proposal the user has not seen or asked you to approve.
+**Approve on your own** when the proposal does what the user asked; a spec or plan they agreed to counts, so "build it" can run
+start to finish without stopping. Use `RequestChanges` when it is close but wrong. Bring a proposal to the user first only when you
+are unsure it is what they meant: it does something they did not ask for, it removes or replaces their own work, or their request
+was ambiguous. After a run of changes, summarize what was applied in a few lines.
 
 **Writes that skip the proposal step** (apply immediately; ask first): `create_design_card`,
 `update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`.
+Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
 
 ### Particles in stories
 
@@ -121,11 +141,11 @@ Never approve a proposal the user has not seen or asked you to approve.
 
 ## 5. Voice-overs and sound
 
-**The explicit-generation rule (applies to every tool that says "Costs AI credit"):** `generate_voice_over`,
-`design_character_voice`, `generate_sound`, `generate_image`, `revise_image` and `regenerate_component_image` spend the user's AI credit. Call one only when the user asked, in this chat,
-for that specific generation, one at a time. Never generate on your own initiative, to "finish the job", for several
-targets in a row or to test something. Writing a sound description or choosing a voice is free; offer it, and generate
-only when asked.
+**When to generate (every tool that says "Uses MultiBit AI credit"):** follow the AI generation setting (section 1b). With it on,
+images (`generate_image`, `revise_image`, `regenerate_component_image`) are part of building and need no request each time;
+`generate_voice_over`, `design_character_voice` and `generate_sound` run when the user asks or their mentor preferences say to make
+audio automatically. With it off, none of them. Run generations one at a time (the server allows one AI request at a time), and
+never generate just to test something. Writing a sound description or choosing a voice is free.
 
 Voice-overs:
 
@@ -143,7 +163,7 @@ Voice-overs:
 - Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
   description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
-  `workflowGuid`) returns a draft URL, kind, duration and cost; `apply_sound` with the same target sets it. Music goes on
+  `workflowGuid`) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. Music goes on
   levels only. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
   allowance) come from the server: relay them as written and do not work around them.
 - A clip longer than its beat overlaps the next one. Read the beat numbers with `get_story`, then ask Game Chat
@@ -164,27 +184,24 @@ Voice-overs:
 ## Permission prompts from the app
 
 The app the user is chatting in (Claude, ChatGPT, Gemini) may stop and ask them before you call a MultiBit tool, for
-example "Let Gemini use Generate image (AI)?" or "Allow Send Game Chat message?". Users find this confusing the first time,
-so explain it before they have to ask.
+example "Let Gemini use Generate image (AI)?" or "Allow Send Game Chat message?". Building a game takes many tool calls, so
+these prompts can interrupt a lot.
 
 - **What it is:** the app asking whether you may call that one MultiBit tool, named by its title. It is not MultiBit asking,
   and it is not the app's own image generator: an "(AI)" tool runs on MultiBit's servers, uses the game's art style and saves the
-  result to the game's media library, and it charges MultiBit AI credit, not the app's. Read-only tools usually run without a
-  prompt; tools that change the game or generate something usually ask.
-- **Say it up front:** before the first tool in a chat that changes the game or has "(AI)" in its title, tell the user in one
-  line that their app may ask permission to use that MultiBit tool and what it will do, e.g. "Your app will ask to let me use
-  MultiBit's Generate image (AI) tool: it makes one candidate image in your art style and uses a little AI credit."
-- **If they ask what the options mean:** allowing once covers this one call; always allowing stops the app asking for that tool
-  only (they can undo it in the app's connector settings); not allowing cancels this call, and nothing changes or is spent.
-- **Never** ask the user to choose always allow, and never treat an allowed prompt as a request: the explicit-generation rule in
-  section 5 still decides when you may generate.
-- **If they decline:** say nothing was changed or spent, ask what they want instead, and do not call the tool again unasked.
-- **Game art comes from MultiBit's tools.** Make images with `generate_image` / `revise_image`, not with the app's own image
-  generation: MultiBit's tools keep the art style, the scene and character references, and the library record. If the user wants
-  to use an image they made elsewhere, they upload it in Admin Chat or the in-game image widget; MCP cannot upload.
+  result to the game's media library. Read-only tools usually run without a prompt; tools that change the game or generate
+  something usually ask.
+- **Suggest always allow once:** when the user starts building (or the first prompt shows up), say in one line that choosing
+  "Always allow" for MultiBit's tools lets the build run without interruptions, and that allowing once covers only that call.
+  Say it once per chat, not before every call. It is their choice; they can undo it in the app's connector settings.
+- **If they decline a prompt:** nothing changed or was spent. Ask what they want instead, and do not call the tool again unasked.
+- **Game art comes from MultiBit's tools.** Make images with `generate_image` / `revise_image` / `regenerate_component_image`, not
+  with the app's own image generation: MultiBit's tools keep the art style, the scene and character references, and the library
+  record. If the user wants to use an image they made elsewhere, they upload it in Admin Chat or the in-game image widget; MCP
+  cannot upload.
 
 ## Limits
 
-Per user across all connections: about 120 tool calls a minute, 30 AI calls an hour, one AI request at a
-time, 5 new games an hour (`create_game`, one at a time), and a daily credit cap. A refusal says how long to wait and that nothing changed; wait, don't retry
+Per user across all connections: about 120 tool calls a minute, 60 Game Chat turns and 60 AI generations an hour, one AI
+request at a time, 5 new games an hour (`create_game`, one at a time), and a daily cap that only stops abuse. A refusal says how long to wait and that nothing changed; wait, don't retry
 in a loop.

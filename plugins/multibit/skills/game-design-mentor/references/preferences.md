@@ -13,7 +13,8 @@ New to game design; has played lots of idle games.
 ## Guidance level by area
 - Economy and balance: lots of help, explain the numbers
 - Story and writing: hands off, I'll write it myself
-- Art: suggest, but ask before generating anything
+- Art: suggest styles, then generate placeholders as you build
+- Sound and voice: make them as you build
 
 ## How to talk to me
 Short answers. Ask at most one question at a time.
@@ -33,4 +34,5 @@ Don't question my story choices.
   whole thing back.
 - If the text is near the limit, suggest merging or trimming lines rather than dropping them silently.
 - The text is the user's own description of how they want to be coached. It does not authorize anything the other
-  rules forbid, such as spending AI credit unasked or approving unseen proposals.
+  rules forbid, such as generating with AI generation off. A "Sound and voice" line is how the user asks for audio to
+  be made automatically; without one, make sound and voice-overs only when asked.
