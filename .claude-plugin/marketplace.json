@@ -12,7 +12,7 @@
       "name": "multibit",
       "source": "./plugins/multibit",
       "description": "Build MultiBit games with Claude: idle, tycoon, RPG and story games, designed in conversation with a game design mentor, with AI art, voice and sound.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "homepage": "https://multibit.games",
       "license": "MIT"
     }
