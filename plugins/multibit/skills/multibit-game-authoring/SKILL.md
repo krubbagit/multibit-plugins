@@ -139,7 +139,8 @@ Choices are made through Game Chat proposals, never by editing config directly.
 - `get_art_style` first. Do not save an art style just to get past the placeholder style; only
   `draft_art_style` / `save_art_style` when the user asks for a style.
 - `generate_image` (or `revise_image` from an existing URL) makes a **candidate**; nothing changes until
-  `apply_image` with **both** `imageUrl` and `mediaUploadId`.
+  `apply_image` with **both** `imageUrl` and `mediaUploadId`. An image the user gives as a web link: `apply_image` with
+  the URL alone downloads it into the game's library first and sets it; `import_media` keeps it for later.
 - **Changing a picture an entity already has** (a tweak, a restyle, "make it match the scene"): use
   `regenerate_component_image` with the user's `change`. It edits the current picture (sent as the reference), so the
   subject stays what it was. Never rebuild a prompt from the component's name with `generate_image`: that paints a
@@ -157,7 +158,7 @@ Choices are made through Game Chat proposals, never by editing config directly.
   keeps a draft that is not applied to anything (story sprites) so a story can use it.
 - `sceneImage` (a media id, e.g. the story background) or `sceneLocation`, one or the other, transparent only.
 - Art is per level: pass `level` to give an upgrade tier its own picture.
-- Reuse before generating: `list_media_library`, `show_image`, `get_component_image`.
+- Reuse before generating: `list_media_library` (filter with `type` and `query`), `show_image`, `get_component_image`.
 
 ## 5. Voice-overs and sound
 
@@ -186,6 +187,10 @@ Voice-overs:
   `workflowGuid`) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. Music goes on
   levels only. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
   allowance) come from the server: relay them as written and do not work around them.
+- Files the user already has: on their computer, `open_game` with `mode: "media"` gives a one-time link to the game's
+  media library page to upload or record; from the web, `import_media` (image, voice, sfx or music; a voice clip is
+  transcribed when you give no text). Then `list_media_library` to find the id, and `apply_image` / `apply_sound` /
+  `apply_voice_over` (these take uploaded clips too; an image from another game is copied into this one).
 - A clip longer than its beat overlaps the next one. Read the beat numbers with `get_story`, then ask Game Chat
   for a `retimeStoryBeats` change (beat numbers and new durations) before `addStoryAudio` in the same proposal.
 
@@ -217,8 +222,8 @@ these prompts can interrupt a lot.
 - **If they decline a prompt:** nothing changed or was spent. Ask what they want instead, and do not call the tool again unasked.
 - **Game art comes from MultiBit's tools.** Make images with `generate_image` / `revise_image` / `regenerate_component_image`, not
   with the app's own image generation: MultiBit's tools keep the art style, the scene and character references, and the library
-  record. If the user wants to use an image they made elsewhere, they upload it in Admin Chat or the in-game image widget; MCP
-  cannot upload.
+  record. If the user wants to use an image they made elsewhere, they bring it in with `open_game` mode `media` (from their
+  computer) or `import_media` (from a web link).
 
 ## Limits
 
