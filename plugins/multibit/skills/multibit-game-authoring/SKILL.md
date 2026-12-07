@@ -96,6 +96,13 @@ was ambiguous. After a run of changes, summarize what was applied in a few lines
 `update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`.
 Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
 
+Rules that save a round trip:
+
+- A proposal holds up to 20 steps. Ask for a bigger build in smaller requests.
+- Give each dialog state on a component its own workflow name; a duplicate name on one component level is refused.
+- "Only at this place": ask for a requirement of 1 of something that exists only there and cannot be picked up (an exit
+  works), from the Location inventory, not consumed. Other places do not meet it; an unmet Play story button is hidden.
+
 ### Branching dialogs
 
 A choice beat offers the player buttons; a **nextStory** choice leads to another story, **travel** to a place, **award** gives a component.
@@ -134,6 +141,19 @@ Choices are made through Game Chat proposals, never by editing config directly.
   check the numbers. A link opens once the page reports `html[data-frame=ready]`; links for a private game or a
   proposal carry a preview code that expires in 60 minutes.
 
+### Cut-scene or in-scene dialog
+
+A story that is not repeating counts as a cut-scene unless told otherwise, and a cut-scene pauses the Location's sound and weather.
+
+| Kind | `exclusive` | Background | Result |
+|---|---|---|---|
+| Cut-scene | true | yes | Pauses location sound and weather, covers the scene |
+| In-scene dialog | false | none, `imageLayout: overlay` | Characters and text over the live scene; sound and weather continue |
+
+- For a dialog over the live scene, ask for `exclusive: false`, no background and `imageLayout: overlay`. `blockTaps` is a separate
+  setting, on by default for a new story: ask for it off when the player should be able to click the scene during the dialog.
+- A story that plays only on first arrival: ask for `maxShows: 1`.
+
 ## 4. Images
 
 - `get_art_style` first. Do not save an art style just to get past the placeholder style; only
@@ -148,6 +168,11 @@ Choices are made through Game Chat proposals, never by editing config directly.
   asks to start over. `get_component_image` shows the stored description of the current picture; `apply_image` keeps it
   up to date.
 - For a scene item (building, stall, NPC) pass `sceneLocation` so it matches the location's background.
+- In a background prompt, leave out anything the player finds, takes or moves. Make each a separate item. If one was painted in,
+  remove it with `revise_image` before placing.
+- Get scene and story backgrounds approved **before** placing items or writing stories: a revised background shifts slightly, so
+  placed items drift, and stories keep the old picture. `apply_image` on a Location's `resourceFull` lists the stories that still
+  use the old one; their picture is changed in the story editor.
 - Characters: a Character design card can hold a **reference image**. Before generating a character, `list_character_images`
   and reuse a kept image that fits (match on its desc and prompt).
 - Generate with `characterCards` (up to 3, first = the card the image is linked to): the server sends each card's reference.
@@ -191,13 +216,18 @@ Voice-overs:
   media library page to upload or record; from the web, `import_media` (image, voice, sfx or music; a voice clip is
   transcribed when you give no text). Then `list_media_library` to find the id, and `apply_image` / `apply_sound` /
   `apply_voice_over` (these take uploaded clips too; an image from another game is copied into this one).
-- A clip longer than its beat overlaps the next one. Read the beat numbers with `get_story`, then ask Game Chat
-  for a `retimeStoryBeats` change (beat numbers and new durations) before `addStoryAudio` in the same proposal.
+- A clip longer than its beat overlaps the next one. Ask for `addStoryAudio` with `fitBeat: true`: it lengthens the beat to fit the
+  clip. `offsetMs` starts a second clip later in the same beat. `generate_voice_over` returns the clip length.
+- A Location has one background sound. For music or a second sound, ask for a silent story that repeats forever, with the clip
+  looping on it from 0, assigned with `assignLocationStory`. It pauses during a
+  cut-scene and then starts again from the beginning of the clip.
 
 ## 6. Locations and HUD
 
 - `preview_location` gives a link to a location; `includeImage: true` renders it with coordinates, and
   `pins` checks candidate spots before you propose a placement.
+- Give `scale` with x and y when placing. Scale 1 is 150 px wide, whatever the picture's own size. Small props and exits often need
+  0.3 to 0.5, characters 0.9 to 1. Then check `preview_location`.
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
 
 ## 7. Let the user see it
@@ -227,6 +257,7 @@ these prompts can interrupt a lot.
 
 ## Limits
 
-Per user across all connections: about 120 tool calls a minute, 60 Game Chat turns and 60 AI generations an hour, one AI
-request at a time, 5 new games an hour (`create_game`, one at a time), and a daily cap that only stops abuse. A refusal says how long to wait and that nothing changed; wait, don't retry
+Per user across all connections: about 120 tool calls a minute, 100 Game Chat turns and 100 AI generations an hour (counted
+separately), 30 media imports an hour, one AI request at a time, 5 new games an hour (`create_game`, one at a time), and a daily
+cap that only stops abuse. A refusal names the limit and how long to wait, and says nothing changed; wait, don't retry
 in a loop.
