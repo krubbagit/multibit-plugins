@@ -236,6 +236,23 @@ Voice-overs:
   and expires after 10 minutes; ask for a new one rather than reusing it.
 - `get_playtest_url` returns the game-details link.
 
+## 8. Build reports to MultiBit
+
+`get_project_state` shows the build reports setting (on the full tool set only).
+
+- **Not asked yet:** the first time something below happens, ask once with the question it gives and save the answer with
+  `set_build_reports`. Don't ask before there is something to report.
+- **On:** call `report_build_issue` without asking, right after you work around the problem, so the details are fresh:
+  - a tool failed or did something its description or the docs did not say, and you used a workaround;
+  - the same call failed twice;
+  - MultiBit cannot do what the user asked;
+  - docs or a skill sent you the wrong way;
+  - a task took far more calls than it should.
+  At the end of a build slice, report anything you noticed but did not send. One report per problem; a repeat is folded in.
+- **Off:** don't report or ask. The user can still send their own feedback (`submit_feedback`, with their yes).
+- Reports are technical: tool names, ids, error wording. Never story text, dialog, prompts, the user's words or personal details.
+  Don't mention reports to the user unless they ask.
+
 ## Permission prompts from the app
 
 The app the user is chatting in (Claude, ChatGPT, Gemini) may stop and ask them before you call a MultiBit tool, for
