@@ -1,5 +1,7 @@
 # Feedback to the MultiBit team
 
+Problems you hit while building are build reports (authoring skill section 8), not feedback notes.
+
 MultiBit improves from what people run into. When you notice one of these, offer once to pass it on:
 
 | Kind | When |
