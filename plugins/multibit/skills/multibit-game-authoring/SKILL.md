@@ -129,8 +129,12 @@ To change one picture or one track of an existing story, ask Game Chat in plain 
 2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
 3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
 4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
-5. Moving a track to another beat, fades, looping and layout still need the story editor.
+5. Moving a track to another beat, fades, looping and keyframes still need the story editor. Moving or resizing a picture does not: see below.
 
+
+### Where a portrait stands (`setStoryPictureLayout`)
+
+Game Chat can move or resize an existing beat picture: ask "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`'s image line (anchor, height, and "on the bottom edge"); at most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene) and a picture that moves by keyframes needs the story editor. Do not ask for an image: this op needs no media.
 
 ### Hide the speaker while a story plays
 
