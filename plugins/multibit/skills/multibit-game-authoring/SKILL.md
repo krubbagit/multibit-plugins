@@ -116,7 +116,7 @@ Choices are made through Game Chat proposals, never by editing config directly.
    and the choice's current target and label in your message ("on beat 3, choice 2, now 'Ask about the key' leading to rsc#143712,
    relabel it ..."); plain words like "change the second answer" get a clarifying question instead of a proposal.
 3. Check the proposal's diff, then `decide_proposal`. At most 6 choices per beat; nextStory and travel work only on a Choose One beat,
-   and the beat's type is never switched for you (that is the story editor). A removed choice leaves the story it led to in place.
+   and the beat's type is never switched for you (that is the story editor). A text beat with no choices yet (`get_story` shows none) is already a Choose One, so add its first choice, e.g. a `travel` "The End" on an ending's last beat, directly with `addStoryChoice`; voice-overs, pictures and keyframes stay untouched. A removed choice leaves the story it led to in place.
 4. The placeholder stays empty and unreachable if you stop here: fill it with `writeStory` on its rsc# (ask for the beats and, on the
    LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
    `editStoryText`, and check `get_story_graph` for stories nobody links to. Rewriting a story that has choices keeps them only if the
