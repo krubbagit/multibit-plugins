@@ -122,6 +122,20 @@ Choices are made through Game Chat proposals, never by editing config directly.
    `editStoryText`, and check `get_story_graph` for stories nobody links to. Rewriting a story that has choices keeps them only if the
    new beats reproduce the same targets; otherwise the step is refused.
 
+### Story pictures and audio edits
+
+To change one picture or one track of an existing story, ask Game Chat in plain words with the story's rsc# and the numbers `get_story` prints (beat number, `trackId`, layer id when a beat has several pictures). Game Chat proposes `setStoryPicture` (the background or one beat's picture: set a library image, remove it, or "make the background fill the scene") or `editStoryAudio` (replace the clip, volume, offset, fit the beat, remove). Everything else in the story stays as it was. Rules:
+1. Read `get_story` first; name the rsc#, the target and the library media id (from `list_media_library`). At most 5 stories per message.
+2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
+3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
+4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
+5. Moving a track to another beat, fades, looping and layout still need the story editor.
+
+
+### Hide the speaker while a story plays
+
+A dialog story that shows a character's full portrait over the live scene shows that character twice unless the scene's copy is hidden. Ask Game Chat "hide the NPC while rsc#N plays" (`setStoryHiddenComponents`): with no names it hides the NPC or Character that plays the story (the server works out who; do not look the id up), with names ("hide Hesse (rsc#3502) and the Captain (rsc#3503)") it hides exactly those, and "show everything again" sets an empty list. Only scene components can be hidden, at most 8, visual only. A story newly written through Game Chat already hides its NPC; an existing story is never changed by a rewrite, so use this op to change one. `get_story` prints `hides: ...` so you can see what is set before asking. At most 5 stories per message.
+
 ### Particles in stories
 
 - `get_story` first: it prints every particle layer with its `layerId`, kind, preset and current knobs.
@@ -172,7 +186,7 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
   remove it with `revise_image` before placing.
 - Get scene and story backgrounds approved **before** placing items or writing stories: a revised background shifts slightly, so
   placed items drift, and stories keep the old picture. `apply_image` on a Location's `resourceFull` lists the stories that still
-  use the old one; their picture is changed in the story editor.
+  use the old one; ask Game Chat to change their picture (`setStoryPicture`, see Story pictures and audio edits).
 - Characters: a Character design card can hold a **reference image**. Before generating a character, `list_character_images`
   and reuse a kept image that fits (match on its desc and prompt).
 - Generate with `characterCards` (up to 3, first = the card the image is linked to): the server sends each card's reference.
@@ -206,6 +220,13 @@ Voice-overs:
   custom voice in the voice-over page; you cannot approve one. The user listens to the previews in that page, then
   `save_character_voice` saves the chosen one (it uses a designed-voice slot).
 - `generate_voice_over` makes one draft clip; `apply_voice_over` adds it to the library. `list_voice_overs` lists existing clips.
+- **Audio tags (ElevenLabs).** Put one or two tags per line where the delivery changes: `[laughs]`, `[laughs harder]`,
+  `[starts laughing]`, `[wheezing]`, `[whispers]`, `[sighs]`, `[exhales]`, `[sarcastic]`, `[curious]`, `[excited]`, `[crying]`,
+  `[snorts]`, `[mischievously]`, `[swallows]`, `[gulps]`. Sounds such as `[gunshot]`, `[applause]`, `[clapping]`, `[explosion]`
+  may not be performed inside a voice clip; make them a separate sound track with `generate_sound` so they can be timed and
+  replaced. Tags go in the `generate_voice_over` text only, never in a story's beat text. On OpenAI the server removes them and
+  says which; a line of tags alone is refused. `direction` is skipped when the line already starts with a tag. The library shows
+  the clean words; `list_voice_overs` shows the tagged `voice text` when you need to remake a clip.
 - Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
   description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
@@ -216,6 +237,7 @@ Voice-overs:
   media library page to upload or record; from the web, `import_media` (image, voice, sfx or music; a voice clip is
   transcribed when you give no text). Then `list_media_library` to find the id, and `apply_image` / `apply_sound` /
   `apply_voice_over` (these take uploaded clips too; an image from another game is copied into this one).
+- To change or remove a track, read `get_story` for its `trackId` and put the id in your message ("on Snow, replace track 1 with clip #9020 and fit the beat", "remove track 2"): Game Chat proposes `editStoryAudio`. `fitBeat` only lengthens a beat, never shortens it. A clip with no stored length that is not an MP3 needs its length in seconds.
 - A clip longer than its beat overlaps the next one. Ask for `addStoryAudio` with `fitBeat: true`: it lengthens the beat to fit the
   clip. `offsetMs` starts a second clip later in the same beat. `generate_voice_over` returns the clip length.
 - A Location has one background sound. For music or a second sound, ask for a silent story that repeats forever, with the clip
