@@ -179,6 +179,11 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
 - `generate_image` (or `revise_image` from an existing URL) makes a **candidate**; nothing changes until
   `apply_image` with **both** `imageUrl` and `mediaUploadId`. An image the user gives as a web link: `apply_image` with
   the URL alone downloads it into the game's library first and sets it; `import_media` keeps it for later.
+- **A click area over art already in the scene:** when the picture is painted into the location background and the
+  component only needs to be tappable, `apply_image` with `blank: true` on `resourceIcon` (no `imageUrl`, no
+  `mediaUploadId`). The scene, HUD and inventory draw no picture; the tile stays clickable; the palette keeps the
+  type icon. Do not use this for a background, a map or a node. `regenerate_component_image` will not edit a blank
+  icon; give it a real picture first.
 - **Changing a picture an entity already has** (a tweak, a restyle, "make it match the scene"): use
   `regenerate_component_image` with the user's `change`. It edits the current picture (sent as the reference), so the
   subject stays what it was. Never rebuild a prompt from the component's name with `generate_image`: that paints a
