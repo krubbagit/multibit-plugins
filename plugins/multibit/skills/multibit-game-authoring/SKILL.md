@@ -259,6 +259,8 @@ Voice-overs:
   `pins` checks candidate spots before you propose a placement.
 - Give `scale` with x and y when placing. Scale 1 is 150 px wide, whatever the picture's own size. Small props and exits often need
   0.3 to 0.5, characters 0.9 to 1. Then check `preview_location`.
+- `rotation` (degrees clockwise, -180 to 180) turns a placed item's art and click area; 90 makes a right-pointing arrow point
+  down. Give it with the placement; `preview_location` draws it and its layout text shows `rot 90`.
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
 
 ## 7. Let the user see it
