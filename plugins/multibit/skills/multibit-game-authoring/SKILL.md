@@ -261,6 +261,8 @@ Voice-overs:
   0.3 to 0.5, characters 0.9 to 1. Then check `preview_location`.
 - `rotation` (degrees clockwise, -180 to 180) turns a placed item's art and click area; 90 makes a right-pointing arrow point
   down. Give it with the placement; `preview_location` draws it and its layout text shows `rot 90`.
+- `flipX: true` mirrors a placed item's art left to right before rotation, so it faces the other way at any angle;
+  `flipX: false` clears the mirror. `preview_location` draws it and its layout text shows `flip`.
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
 
 ## 7. Let the user see it
