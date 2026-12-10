@@ -129,12 +129,16 @@ To change one picture or one track of an existing story, ask Game Chat in plain 
 2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
 3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
 4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
-5. Moving a track to another beat, fades, looping and keyframes still need the story editor. Moving or resizing a picture does not: see below.
+5. Moving an audio track to another beat, audio fades and looping still need the story editor. Moving or resizing a picture and animating a layer do not: see below.
 
 
 ### Where a portrait stands (`setStoryPictureLayout`)
 
 Game Chat can move or resize an existing beat picture: ask "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`'s image line (anchor, height, and "on the bottom edge"); at most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene) and a picture that moves by keyframes needs the story editor. Do not ask for an image: this op needs no media.
+
+### Animating a picture, the background or a text box (`animateStoryLayer`)
+
+Game Chat can animate one layer of an existing story with keyframes. Ask in plain words with the rsc#, the beat number and the layer: "slide the portrait in beat 2 of rsc#N in from the left", "fade the background of rsc#N out at the end", "shake the picture in beat 3 at 1.2 s", "zoom slowly into the background", "take the animation off beat 2's picture". Presets: slide in/out (from an edge), fade in/out, zoom in/out, pulse, shake, pan. For exact motion give keyframes (time in ms inside the layer, value, easing). A new animation is merged with the layer's existing motion: a fade-in then a fade-out both stay. `get_story` shows each layer's existing `keyframes:`; check the result with `preview_story`. A picture that slides (has x or y motion) can no longer be moved with `setStoryPictureLayout`; place it first, then animate it.
 
 ### Text boxes over a beat
 
