@@ -84,7 +84,9 @@ sample, not everything.
    returned id to continue it). It is a live LLM turn.
 2. If it returns a proposal, check it against what the user asked, then call `decide_proposal`:
    `Approve` (records **and applies** it), `RequestChanges` (ask Game Chat to fix it), or `Reject` (needs a comment).
-   A proposal that failed validation still has an id; decide it rather than leaving it open.
+   A proposal that failed validation still has an id; decide it rather than leaving it open. If `decide_proposal` fails with a
+   lost connection (ECONNRESET, timeout), call it once more with the same decision: it is safe, because a decision that already
+   landed answers "Proposal already decided" and changes nothing.
 3. Only on a partial apply: `apply_remaining`, or `bind_step` to mark a step done with an existing entity.
 
 **Approve on your own** when the proposal does what the user asked; a spec or plan they agreed to counts, so "build it" can run
@@ -343,4 +345,5 @@ these prompts can interrupt a lot.
 Per user across all connections: about 120 tool calls a minute, 100 Game Chat turns and 100 AI generations an hour (counted
 separately), 30 media imports an hour, one AI request at a time, 5 new games an hour (`create_game`, one at a time), and a daily
 cap that only stops abuse. A refusal names the limit and how long to wait, and says nothing changed; wait, don't retry
-in a loop.
+in a loop. "Another MultiBit AI request … is still running" right after a Game Chat answer means the server is still finishing
+that turn: wait about a minute, then send again once.
