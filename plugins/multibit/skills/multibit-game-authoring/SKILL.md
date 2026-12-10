@@ -210,6 +210,8 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
   keeps a draft that is not applied to anything (story sprites) so a story can use it.
 - `sceneImage` (a media id, e.g. the story background) or `sceneLocation`, one or the other, transparent only.
 - Art is per level: pass `level` to give an upgrade tier its own picture.
+- **Game cover** (`targetType` `gameConfigImage`, no `targetId`): when locations have backgrounds and the game has no cover,
+  suggest setting one (reuse a background or generate one). Leave an existing cover alone unless asked.
 - Reuse before generating: `list_media_library` (filter with `type` and `query`), `show_image`, `get_component_image`.
 
 ## 5. Voice-overs and sound
@@ -268,6 +270,8 @@ Voice-overs:
 - `flipX: true` mirrors a placed item's art left to right before rotation, so it faces the other way at any angle;
   `flipX: false` clears the mirror. `preview_location` draws it and its layout text shows `flip`.
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
+- Game Chat can add or delete any HUD button and switch menu tabs on or off. There is no automatic Menu button: it is a
+  `Menu` element like any other (the game menu is also inside the Player menu).
 
 ## 7. Let the user see it
 
