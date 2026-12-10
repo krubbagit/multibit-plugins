@@ -125,7 +125,7 @@ Choices are made through Game Chat proposals, never by editing config directly.
 ### Story pictures and audio edits
 
 To change one picture or one track of an existing story, ask Game Chat in plain words with the story's rsc# and the numbers `get_story` prints (beat number, `trackId`, layer id when a beat has several pictures). Game Chat proposes `setStoryPicture` (the background or one beat's picture: set a library image, remove it, or "make the background fill the scene") or `editStoryAudio` (replace the clip, volume, offset, fit the beat, remove). Everything else in the story stays as it was. Rules:
-1. Read `get_story` first; name the rsc#, the target and the library media id (from `list_media_library`). At most 5 stories per message.
+1. Read `get_story` first; name the rsc#, the target and the library media id (from `list_media_library`). At most 5 stories per message. For a character portrait name an image made for this story's scene (see §4 Images), never the character's reference image.
 2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
 3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
 4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
@@ -201,14 +201,26 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
   placed items drift, and stories keep the old picture. `apply_image` on a Location's `resourceFull` lists the stories that still
   use the old one; ask Game Chat to change their picture (`setStoryPicture`, see Story pictures and audio edits).
 - Characters: a Character design card can hold a **reference image**. Before generating a character, `list_character_images`
-  and reuse a kept image that fits (match on its desc and prompt).
+  and reuse a kept image that fits (match on its desc and prompt). The reference is marked "identity only":
+  **never place it in a story** (Game Chat refuses it).
+- **A character in a story** (a portrait in a beat or a story sprite):
+  1. `get_story` the story: read the beat's text and the `plays at:` line. Its `scene:` is the picture the portrait must fit
+     (`media N (this story's own background)` or `loc rsc#N "<place>" (the Location's background)`; `none` = no scene).
+  2. `list_character_images`: reuse an image only when its `made for:` line has **the same `scene:`** and its desc pose fits the beat
+     (seated at a table does not fit "stands on the platform"). "no scene" never matches a story with a scene, and an image whose scene
+     was "not sent" counts as no scene.
+  3. Otherwise `generate_image` with `characterCards`, `forStory` (the story's rsc#) and `beat`. Build `subjectPrompt` from the beat:
+     posture, action, framing (waist-up, full figure), and only props that are in that scene. Pass a `desc` that states posture, framing
+     and place ("standing, waist-up, gloved hands folded; snowy platform"). Check the echoed beat text against the picture.
+  4. `keep_image`, then ask Game Chat to place it (`setStoryPicture`, or the media id in a `writeStory` beat).
 - Generate with `characterCards` (up to 3, first = the card the image is linked to): the server sends each card's reference.
   Never use another variant as the base; that is `revise_image`, and only when the user asks.
 - No reference yet (`get_character_reference` says so): offer a reference sheet using the prompt it returns; generate only on request.
 - One character per image; several only when they interact. Pass `desc` (outfit, emotion), e.g. 'winter coat, worried'.
 - `set_character_reference` only after the user keeps the image and agrees ('this will become Frono's reference'). `keep_image`
   keeps a draft that is not applied to anything (story sprites) so a story can use it.
-- `sceneImage` (a media id, e.g. the story background) or `sceneLocation`, one or the other, transparent only.
+- `sceneImage` (a media id, e.g. the story background) or `sceneLocation`, one or the other, transparent only, for scene items;
+  for a story picture pass `forStory` instead (it finds the scene itself and is not combined with either).
 - Art is per level: pass `level` to give an upgrade tier its own picture.
 - **Game cover** (`targetType` `gameConfigImage`, no `targetId`): when locations have backgrounds and the game has no cover,
   suggest setting one (reuse a background or generate one). Leave an existing cover alone unless asked.
