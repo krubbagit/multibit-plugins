@@ -84,7 +84,9 @@ sample, not everything.
    returned id to continue it). It is a live LLM turn.
 2. If it returns a proposal, check it against what the user asked, then call `decide_proposal`:
    `Approve` (records **and applies** it), `RequestChanges` (ask Game Chat to fix it), or `Reject` (needs a comment).
-   A proposal that failed validation still has an id; decide it rather than leaving it open.
+   A proposal that failed validation still has an id; decide it rather than leaving it open. If `decide_proposal` fails with a
+   lost connection (ECONNRESET, timeout), call it once more with the same decision: it is safe, because a decision that already
+   landed answers "Proposal already decided" and changes nothing.
 3. Only on a partial apply: `apply_remaining`, or `bind_step` to mark a step done with an existing entity.
 
 **Approve on your own** when the proposal does what the user asked; a spec or plan they agreed to counts, so "build it" can run
@@ -243,13 +245,17 @@ never generate just to test something. Writing a sound description or choosing a
 
 Voice-overs:
 
-- `get_voice_style`: the game's voice style is the **narrator's** voice; each character speaks with the voice row chosen for it
-  on the game's voice provider. `get_voice_provider` / `set_voice_provider` (only when the user asks) show or switch
-  `openai` / `elevenlabs`; `list_character_voices` lists every speaker's rows. Card text is no longer read: do not add
-  `Voice:` lines to a card.
-- OpenAI: `set_openai_voice` (one of the ten voices plus how it sounds). ElevenLabs: `list_library_voices` (preview URLs,
-  free) then `pick_library_voice` once the user has chosen. A character with no voice for the provider is refused with
-  "Pick an OpenAI voice for X first." (or ElevenLabs): ask the user, never default one.
+- `get_voice_style`: the game's voice style is the **narrator's** voice. ElevenLabs is the voice provider for every game and
+  there is nothing to switch. Each speaker uses its ElevenLabs voice; a speaker with no ElevenLabs voice yet uses its OpenAI
+  voice as a fallback (the narrator: the narrator style with the default OpenAI voice), and the result says so. A speaker with
+  neither is refused with "Pick an ElevenLabs voice for X first.". `list_character_voices` shows, per speaker, the voice that will
+  be used; `get_voice_provider` is read-only (is ElevenLabs set up, designed-voice slots). Card text is no longer read: do not
+  add `Voice:` lines to a card.
+- Choose a voice: `list_library_voices` (preview URLs, free; filters gender male/female/neutral, age young/middle_aged/old,
+  language en/de/fr/es/it/pl/ru/cs/hu/nl/pt/ja, `useCase`, and a free-text accent such as american, british, australian, irish,
+  scottish, german, french, italian, spanish, polish, russian, czech, swedish, indian, african; unknown gender, age or language
+  values are refused) then `pick_library_voice` once the user has chosen. Never pick one for them. OpenAI voices are not set
+  through the tools.
 - `design_character_voice` makes new ElevenLabs preview voices, and only for a character the owner has approved for a
   custom voice in the voice-over page; you cannot approve one. The user listens to the previews in that page, then
   `save_character_voice` saves the chosen one (it uses a designed-voice slot).
@@ -258,7 +264,7 @@ Voice-overs:
   `[starts laughing]`, `[wheezing]`, `[whispers]`, `[sighs]`, `[exhales]`, `[sarcastic]`, `[curious]`, `[excited]`, `[crying]`,
   `[snorts]`, `[mischievously]`, `[swallows]`, `[gulps]`. Sounds such as `[gunshot]`, `[applause]`, `[clapping]`, `[explosion]`
   may not be performed inside a voice clip; make them a separate sound track with `generate_sound` so they can be timed and
-  replaced. Tags go in the `generate_voice_over` text only, never in a story's beat text. On OpenAI the server removes them and
+  replaced. Tags go in the `generate_voice_over` text only, never in a story's beat text. On the OpenAI fallback the server removes them and
   says which; a line of tags alone is refused. `direction` is skipped when the line already starts with a tag. The library shows
   the clean words; `list_voice_overs` shows the tagged `voice text` when you need to remake a clip.
 - Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
@@ -339,4 +345,5 @@ these prompts can interrupt a lot.
 Per user across all connections: about 120 tool calls a minute, 100 Game Chat turns and 100 AI generations an hour (counted
 separately), 30 media imports an hour, one AI request at a time, 5 new games an hour (`create_game`, one at a time), and a daily
 cap that only stops abuse. A refusal names the limit and how long to wait, and says nothing changed; wait, don't retry
-in a loop.
+in a loop. "Another MultiBit AI request … is still running" right after a Game Chat answer means the server is still finishing
+that turn: wait about a minute, then send again once.
