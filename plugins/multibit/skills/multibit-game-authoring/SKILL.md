@@ -198,7 +198,10 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
   different picture (a ruined foundation came back as a whole building that way). `mode: "fresh"` only when the user
   asks to start over. `get_component_image` shows the stored description of the current picture; `apply_image` keeps it
   up to date.
-- For a scene item (building, stall, NPC) pass `sceneLocation` so it matches the location's background.
+- For a scene item (building, stall, NPC, a Menu button such as Start Over) pass `sceneLocation` so it matches the
+  location's background, **with `imageType: "transparent"`** and no `targetType: "resourceIcon"`: a scene reference is
+  refused for icon framing ("A scene reference applies only to imageType transparent"). The result is still applied with
+  `apply_image` targetType `resourceIcon`. Leave `sceneLocation` out for portable items and HUD icons.
 - In a background prompt, leave out anything the player finds, takes or moves. Make each a separate item. If one was painted in,
   remove it with `revise_image` before placing.
 - Get scene and story backgrounds approved **before** placing items or writing stories: a revised background shifts slightly, so
