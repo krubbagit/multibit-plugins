@@ -102,6 +102,9 @@ Rules that save a round trip:
 
 - A proposal holds up to 20 steps. Ask for a bigger build in smaller requests.
 - Give each dialog state on a component its own workflow name; a duplicate name on one component level is refused.
+- One voice per story text beat: a character's line ("MARA: Then I'll take my chances in the snow.") or narration ("She turns
+  back to the dark."), never both in one beat, never two characters. A beat is one caption and one voice-over clip; write a line
+  plus its action as two beats.
 - "Only at this place": ask for a requirement of 1 of something that exists only there and cannot be picked up (an exit
   works), from the Location inventory, not consumed. Other places do not meet it; an unmet Play story button is hidden.
 
