@@ -254,6 +254,8 @@ Voice-overs:
   neither is refused with "Pick an ElevenLabs voice for X first.". `list_character_voices` shows, per speaker, the voice that will
   be used; `get_voice_provider` is read-only (is ElevenLabs set up, designed-voice slots). Card text is no longer read: do not
   add `Voice:` lines to a card.
+- The narrator is a speaker, not a design card: in the app its voice and description sit on Design Cards → Characters as the
+  fixed first entry. Never create a Character card for it.
 - Choose a voice: `list_library_voices` (preview URLs, free; filters gender male/female/neutral, age young/middle_aged/old,
   language en/de/fr/es/it/pl/ru/cs/hu/nl/pt/ja, `useCase`, and a free-text accent such as american, british, australian, irish,
   scottish, german, french, italian, spanish, polish, russian, czech, swedish, indian, african; unknown gender, age or language
