@@ -124,8 +124,18 @@ Choices are made through Game Chat proposals, never by editing config directly.
    and the beat's type is never switched for you (that is the story editor). A text beat with no choices yet (`get_story` shows none) is already a Choose One, so add its first choice, e.g. a `travel` "The End" on an ending's last beat, directly with `addStoryChoice`; voice-overs, pictures and keyframes stay untouched. A removed choice leaves the story it led to in place.
 4. The placeholder stays empty and unreachable if you stop here: fill it with `writeStory` on its rsc# (ask for the beats and, on the
    LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
-   `editStoryText`, and check `get_story_graph` for stories nobody links to. Rewriting a story that has choices keeps them only if the
-   new beats reproduce the same targets; otherwise the step is refused.
+   `editStoryText`, and check `get_story_graph` for stories nobody links to. `writeStory` is for a new story or an empty placeholder;
+   a story with content is changed in place (see the next section), never rewritten.
+
+### Change an existing story in place (never rewrite it)
+
+Read `get_story` first, then ask Game Chat in plain words with the rsc# and its beat numbers:
+- add a line after beat N (`insertStoryBeat`; it copies the look of the beat before it), drop a beat (`removeStoryBeat`: name the beat
+  and quote its words; text boxes, sound or particles inside it go only if the user agrees), reorder beats (`moveStoryBeat`);
+- change words (`editStoryText`), lengths (`retimeStoryBeats`), or move or resize anything in the story (`setStoryLayer`, below).
+Later steps in one proposal use the new beat numbers. Game Chat refuses `writeStory` on a story with content unless it is a rewrite
+with `replaceEditorContent: true`, which throws away editor-only work (pictures, sounds, timing). Approve that only when the user
+asked to start over, after showing them its `deletes:` line.
 
 ### Story pictures and audio edits
 
@@ -134,24 +144,24 @@ To change one picture or one track of an existing story, ask Game Chat in plain 
 2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
 3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
 4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
-5. Moving an audio track to another beat, audio fades and looping still need the story editor. Moving or resizing a picture and animating a layer do not: see below.
+5. Moving an audio track to another beat, audio fades and looping still need the story editor. Moving or resizing any layer and animating one do not: see below.
 
 
-### Where a portrait stands (`setStoryPictureLayout`)
+### Where a layer stands (`setStoryLayer`)
 
-Game Chat can move or resize an existing beat picture: ask "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`'s image line (anchor, height, and "on the bottom edge"); at most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene) and a picture that moves by keyframes needs the story editor. Do not ask for an image: this op needs no media.
+Game Chat can move, resize, centre, scale, turn or fade any layer a story already has. Captions: "put the text of beat 2 at the top", "put every caption of rsc#N at the bottom" (presets default, top, centre, bottom), "centre the text". Pictures: "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). Text boxes and particle layers: name their layer id from `get_story` (a burst only moves its point). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`: every layer prints the same placement string, and `setStoryLayer` takes the same fields. At most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene), and a layer that moves by keyframes on an axis keeps that axis: change its motion with `animateStoryLayer`. Do not ask for an image: this op needs no media.
 
 ### Animating a picture, the background or a text box (`animateStoryLayer`)
 
-Game Chat can animate one layer of an existing story with keyframes. Ask in plain words with the rsc#, the beat number and the layer: "slide the portrait in beat 2 of rsc#N in from the left", "fade the background of rsc#N out at the end", "shake the picture in beat 3 at 1.2 s", "zoom slowly into the background", "take the animation off beat 2's picture". Presets: slide in/out (from an edge), fade in/out, zoom in/out, pulse, shake, pan. For exact motion give keyframes (time in ms inside the layer, value, easing). A new animation is merged with the layer's existing motion: a fade-in then a fade-out both stay. `get_story` shows each layer's existing `keyframes:`; check the result with `preview_story`. A picture that slides (has x or y motion) can no longer be moved with `setStoryPictureLayout`; place it first, then animate it.
+Game Chat can animate one layer of an existing story with keyframes. Ask in plain words with the rsc#, the beat number and the layer: "slide the portrait in beat 2 of rsc#N in from the left", "fade the background of rsc#N out at the end", "shake the picture in beat 3 at 1.2 s", "zoom slowly into the background", "take the animation off beat 2's picture". Presets: slide in/out (from an edge), fade in/out, zoom in/out, pulse, shake, pan. For exact motion give keyframes (time in ms inside the layer, value, easing). A new animation is merged with the layer's existing motion: a fade-in then a fade-out both stay. `get_story` shows each layer's existing `keyframes:`; check the result with `preview_story`. A picture that slides (has x or y motion) can no longer be moved on that axis with `setStoryLayer`; place it first, then animate it.
 
 ### Text boxes over a beat
 
-To show extra text over part of a beat (a sound cue such as `<knock, knock, knock>`, a sign, an aside) while the beat's own text stays, ask Game Chat with the rsc#, the beat number from `get_story`, the exact text, the time and the place: "in rsc#N beat 3, show `<knock, knock, knock>` right of centre from 17.3 s to 19.3 s" (`addStoryText`; times become an offset into the beat, place and size are % of the stage with an anchor). The box must end inside its beat and be shorter than it; the text shows exactly as typed. `get_story` lists each box under its beat as `text box: ... layer N`; to move, retime or reword one ask with that layer id (`setStoryTextBox`), to take it away `removeStoryText`. A box has no beat number, so beat numbers never shift, and retiming a beat keeps its boxes at the same offset. A beat's own text is still `editStoryText`. Check with `preview_story`.
+To show extra text over part of a beat (a sound cue such as `<knock, knock, knock>`, a sign, an aside) while the beat's own text stays, ask Game Chat with the rsc#, the beat number from `get_story`, the exact text, the time and the place: "in rsc#N beat 3, show `<knock, knock, knock>` right of centre from 17.3 s to 19.3 s" (`addStoryText`; times become an offset into the beat, place and size are % of the stage with an anchor). The box must end inside its beat and be shorter than it; the text shows exactly as typed. `get_story` lists each box under its beat as `text box: ... layer N`; to reword or retime one ask with that layer id (`setStoryTextBox`), to place or size it the same way (`setStoryLayer`), to take it away `removeStoryText`. A box has no beat number, so beat numbers never shift, and retiming a beat keeps its boxes at the same offset. A beat's own text is still `editStoryText`. Check with `preview_story`.
 
 ### Hide the speaker while a story plays
 
-A dialog story that shows a character's full portrait over the live scene shows that character twice unless the scene's copy is hidden. Ask Game Chat "hide the NPC while rsc#N plays" (`setStoryHiddenComponents`): with no names it hides the NPC or Character that plays the story (the server works out who; do not look the id up), with names ("hide Hesse (rsc#3502) and the Captain (rsc#3503)") it hides exactly those, and "show everything again" sets an empty list. Only scene components can be hidden, at most 8, visual only. A story newly written through Game Chat already hides its NPC; an existing story is never changed by a rewrite, so use this op to change one. `get_story` prints `hides: ...` so you can see what is set before asking. At most 5 stories per message.
+A dialog story that shows a character's full portrait over the live scene shows that character twice unless the scene's copy is hidden. Ask Game Chat "hide the NPC while rsc#N plays" (`setStoryHiddenComponents`): with no names it hides the NPC or Character that plays the story (the server works out who; do not look the id up), with names ("hide Hesse (rsc#3502) and the Captain (rsc#3503)") it hides exactly those, and "show everything again" sets an empty list. Only scene components can be hidden, at most 8, visual only. A story newly written through Game Chat already hides its NPC; an existing story keeps its list, so use this op to change one. `get_story` prints `hides: ...` so you can see what is set before asking. At most 5 stories per message.
 
 ### Particles in stories
 
@@ -163,6 +173,7 @@ A dialog story that shows a character's full portrait over the live scene shows 
 - New layers sit below the story's text so they never cover captions, unless the user wants them on top
   (`layerOrder` top).
 - Do not add a layer and then edit or remove that same new layer in one proposal: put the values in the add step.
+- To move or resize a particle layer's region (a burst: its point), ask with its `layerId` (`setStoryLayer`).
 - Weather that plays whenever the player is at a place is its own Lore: a silent looping story
   (`writeStory` loop `forever`), the atmosphere on it, then `assignLocationStory` with the Location's `loc#`;
   never award it from a workflow. Ask Game Chat for it in one compound.
