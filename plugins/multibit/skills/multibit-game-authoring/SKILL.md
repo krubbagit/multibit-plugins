@@ -272,6 +272,9 @@ Voice-overs:
   scottish, german, french, italian, spanish, polish, russian, czech, swedish, indian, african; unknown gender, age or language
   values are refused) then `pick_library_voice` once the user has chosen. Never pick one for them. OpenAI voices are not set
   through the tools.
+  When you offer voices, list each one with its `listen:` URL as a clickable link, e.g. "Fran (female, middle-aged, British):
+  [listen](url)", so the user can hear it first. Never offer voices only as choice buttons or a menu: they play no audio, and
+  users click one expecting a preview. Ask which voice they want in plain text and pick only the one they name.
 - `design_character_voice` makes new ElevenLabs preview voices, and only for a character the owner has approved for a
   custom voice in the voice-over page; you cannot approve one. The user listens to the previews in that page, then
   `save_character_voice` saves the chosen one (it uses a designed-voice slot).
