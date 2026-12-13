@@ -63,7 +63,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 
 | Question | Tool |
 |---|---|
-| Which game am I on, who is the player character? | `get_game_info` |
+| Which game am I on, who is the player character, its description and publish level? | `get_game_info` |
 | Counts and exhaustive lists ("which components have no image", "what's in the shop", "what is on the HUD") | `query_game_config` (exact, no LLM) |
 | One component's full raw JSON | `get_component_config` |
 | How does the engine work / authoring rules (works without a game) | `search_config_docs` |
@@ -95,7 +95,7 @@ are unsure it is what they meant: it does something they did not ask for, it rem
 was ambiguous. After a run of changes, summarize what was applied in a few lines.
 
 **Writes that skip the proposal step** (apply immediately; ask first): `create_design_card`,
-`update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`.
+`update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`, `update_game_details`.
 Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
 
 Rules that save a round trip:
@@ -322,6 +322,11 @@ Voice-overs:
 - `open_game` (`edit` or `play`) returns a one-click link that opens the game. The link's code works once
   and expires after 10 minutes; ask for a new one rather than reusing it.
 - `get_playtest_url` returns the game-details link.
+- **Name, description, publishing:** `update_game_details` (pass only what changes; the name is 1-45 characters). Publish levels:
+  `draft` (only the user's organization can play), `directLink` (anyone with the link can play; not listed) and `publish` (listed
+  on the Start New Game page). Draft and directLink apply at once. `publish` does not publish: it **submits the game for review**,
+  the MultiBit owner approves it (then it is listed) or sends it back with notes (`get_game_info` shows them), and the game keeps
+  its level meanwhile. Say exactly that to the user, never "published". For sharing a playtest, `directLink` is enough.
 
 ## 8. Build reports to MultiBit
 
