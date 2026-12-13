@@ -95,7 +95,8 @@ are unsure it is what they meant: it does something they did not ask for, it rem
 was ambiguous. After a run of changes, summarize what was applied in a few lines.
 
 **Writes that skip the proposal step** (apply immediately; ask first): `create_design_card`,
-`update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `apply_voice_over`, `update_game_details`.
+`update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `save_sound_style`, `apply_voice_over`,
+`update_game_details`.
 Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
 
 Rules that save a round trip:
@@ -290,7 +291,9 @@ Voice-overs:
   description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
   `workflowGuid`) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target; then ask Game Chat to add it (`addStoryAudio`). Music goes on
-  levels only. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
+  levels only. The game's **sound style** (`get_sound_style`; up to 500 characters: instruments, era, mood, what to avoid) is
+  added to every generation. Save it with `save_sound_style` only when the user asks or approves the wording (empty clears
+  it); the user can also edit it in the app on the game's Style page. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
   allowance) come from the server: relay them as written and do not work around them.
 - Files the user already has: on their computer, `open_game` with `mode: "media"` gives a one-time link to the game's
   media library page to upload or record; from the web, `import_media` (image, voice, sfx or music; a voice clip is
