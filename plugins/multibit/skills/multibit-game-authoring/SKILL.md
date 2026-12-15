@@ -63,7 +63,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 
 | Question | Tool |
 |---|---|
-| Which game am I on, who is the player character, its description and publish level? | `get_game_info` |
+| Which game am I on, its screen size, who is the player character, its description and publish level? | `get_game_info` |
 | Counts and exhaustive lists ("which components have no image", "what's in the shop", "what is on the HUD") | `query_game_config` (exact, no LLM) |
 | One component's full raw JSON | `get_component_config` |
 | How does the engine work / authoring rules (works without a game) | `search_config_docs` |
@@ -290,7 +290,12 @@ Voice-overs:
 - Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
   description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
-  `workflowGuid`) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target; then ask Game Chat to add it (`addStoryAudio`). Music goes on
+  `workflowGuid`, or by name: `workflowName` + `resourceId` or `componentName`, adding `level` when two levels share the
+  workflow name) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. Names are exact
+  (case-insensitive); an ambiguous name is refused with the candidates, so pass `resourceId` or `workflowGuid` then.
+  `query_game_config` mode `detail` lists each workflow's guid and its sound (`set`, `description only`, `none`).
+  One clip on many workflows (every rock's Mine and Rescan): one Game Chat message with the media id ("set the sound of
+  Mine and Rescan on every rock to media 225855") gives one proposal to approve; Game Chat stores the clip's URL. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target; then ask Game Chat to add it (`addStoryAudio`). Music goes on
   levels only. The game's **sound style** (`get_sound_style`; up to 500 characters: instruments, era, mood, what to avoid) is
   added to every generation. Save it with `save_sound_style` only when the user asks or approves the wording (empty clears
   it); the user can also edit it in the app on the game's Style page. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
