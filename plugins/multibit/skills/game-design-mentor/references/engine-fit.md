@@ -12,7 +12,9 @@ location), changed by **actions** (workflows) with rules (specs).
   between them with travel buttons.
 - Time is **real-time** (actions take seconds and factories loop, with up to 24 h of catch-up when the player returns)
   or **turn-based** (actions take turns). The choice is per game.
-- **Stories** are narrated cut-scenes: images, text, voice-over, music and particle effects.
+- **Stories** are narrated cut-scenes: images, text, voice-over, music and particle effects. A story beat can offer
+  **choices**: one leads to another story (branching dialogue), one travels to a place, one gives an item. The
+  **story map** in the editor shows how a game's stories branch and where they happen.
 - A **HUD** shows counters, progress bars and buttons. The design is up to the game.
 
 ## Good fits
@@ -24,11 +26,13 @@ location), changed by **actions** (workflows) with rules (specs).
 | Buying and selling, a shop | Currency + Buy/Sell; shop stock on a location |
 | Exploring places | Locations + Navigation (travel buttons); locks via required items on the travel |
 | Characters to talk to | Interactable with a story (PlayStory/Open); Lore for dialogue lines |
+| Branching dialogue, choose-your-path stories | Story choices: a **next story** choice chains stories into a dialogue tree, a **travel** choice takes the player to a place, an **award** choice gives an item or a character class; `get_story_graph` shows the branches |
+| Choices that remember what the player did | A choice awards a marker item; later stories, travels and quests require it (or its absence) |
 | Quests and goals | Quest + Complete (required items/stats), Achievements, Tracking meters on the HUD |
 | Turn-based fights | Enemy + Agro/CombatMove; gear, skills, stats (Health, XP), loot on defeat |
 | Character growth | Skills (Learn), stats and buffs, gear with attributes, character classes |
 | Randomness and loot | weighted outputs, chance, loot boxes |
-| A narrative adventure | Stories on locations and interactables; locations unlocked by story or quest items |
+| A narrative adventure | Stories on locations and interactables, joined by story choices; locations unlocked by story choices, story items or quest items |
 | A win or an ending | a final Quest whose Complete awards an ending story |
 
 ## Weak or no fit (offer an alternative)
@@ -39,7 +43,7 @@ location), changed by **actions** (workflows) with rules (specs).
 | Free movement around a map | scenes are fixed point-and-click places | Many small locations linked by travel; a world map of nodes |
 | Multiplayer, trading between players, leaderboards | single-player games | A rival or market simulated with NPC shops; personal goals and achievements |
 | Huge numbers (idle games past billions) | quantities stop at about 2.1 billion | Tier conversions (1,000 Watts → 1 Megawatt); prestige by research tiers |
-| Deep branching dialogue trees | stories are linear cut-scenes | Choices as separate interactables or items; branch by which quest item the player holds |
+| A dialogue choice that appears only when the player has an item or stat | every choice on a beat is always shown; a choice has no requirement of its own | Gate which story plays (a Play Story on an NPC or place can require items or stats), or award a marker from an earlier choice and branch on it later |
 | Procedural worlds | the world is authored | Random node types and weighted loot add variety inside authored places |
 | Precise per-pixel animation | stories animate with keyframes; scenes are static art | Story cut-scenes with keyframes and particles for big moments |
 
