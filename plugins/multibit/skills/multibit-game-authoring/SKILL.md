@@ -80,6 +80,10 @@ sample, not everything.
 
 ## 3. Change config through Game Chat proposals
 
+If `send_game_message` fails with `Error kind: llm.quota` or `llm.auth`, stop: do not retry or work around it (no other
+route to change the game). Tell the user Game Chat is unavailable right now and the MultiBit team has been told; nothing
+was changed. Other `llm.*` kinds say in the error when to retry once.
+
 1. `send_game_message` with the change in plain words (omit `chatSessionId` to start a thread, pass the
    returned id to continue it). It is a live LLM turn.
 2. If it returns a proposal, check it against what the user asked, then call `decide_proposal`:
@@ -329,6 +333,9 @@ Voice-overs:
 
 - `open_game` (`edit` or `play`) returns a one-click link that opens the game. The link's code works once
   and expires after 10 minutes; ask for a new one rather than reusing it.
+- Its `Save:` line says which save opens (a link resumes the user's newest save). For a playtest after building, pass
+  `fresh: true` (mode `play` only): the link starts a new save and keeps the old one. If the result warns that the game
+  changed since the save, offer a fresh link.
 - `get_playtest_url` returns the game-details link.
 - **Name, description, publishing:** `update_game_details` (pass only what changes; the name is 1-45 characters). Publish levels:
   `draft` (only the user's organization can play), `directLink` (anyone with the link can play; not listed) and `publish` (listed
