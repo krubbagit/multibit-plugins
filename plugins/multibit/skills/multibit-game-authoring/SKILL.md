@@ -90,8 +90,12 @@ was changed. Other `llm.*` kinds say in the error when to retry once.
    `Approve` (records **and applies** it), `RequestChanges` (ask Game Chat to fix it), or `Reject` (needs a comment).
    A proposal that failed validation still has an id; decide it rather than leaving it open. If `decide_proposal` fails with a
    lost connection (ECONNRESET, timeout), call it once more with the same decision: it is safe, because a decision that already
-   landed answers "Proposal already decided" and changes nothing.
-3. Only on a partial apply: `apply_remaining`, or `bind_step` to mark a step done with an existing entity.
+   landed answers "Proposal already decided" and changes nothing. If it answers that the agent is restarting and the proposal
+   "was not approved", wait a few seconds and call `decide_proposal(Approve)` again: nothing was recorded.
+3. Only on a partial apply: follow the reply's `Next:` lines. They name the group anchor id to pass: `apply_remaining`, or
+   `bind_step` (offered only for a step whose ids it can check) to mark a step done with an existing entity. When the reply says
+   the apply stopped because the agent was restarting, wait a few seconds and call `apply_remaining` with the same id; nothing is
+   applied twice.
 
 **Approve on your own** when the proposal does what the user asked; a spec or plan they agreed to counts, so "build it" can run
 start to finish without stopping. Use `RequestChanges` when it is close but wrong. Bring a proposal to the user first only when you
@@ -105,7 +109,16 @@ Exception: with AI generation on, `apply_image` of placeholder art for something
 
 Rules that save a round trip:
 
-- A proposal holds up to 20 steps. Ask for a bigger build in smaller requests.
+- A proposal holds up to 20 steps; a copy counts as one. Ask for a bigger build in smaller requests.
+- Near-identical components (a medium and a large rock, a second shop, item variants): build and approve one, then ask Game
+  Chat to copy it as each variant, listing only the differences: "Copy Small Rock as Medium Rock: Health 15, crystal chances
+  40/25/20/10, Rescan costs 1 Ingots, leave out Deep Rescan". That is one `copyResource` step (every level, stat, workflow, spec,
+  art and sound; not its story, placements or task links), so several variants fit in one proposal; never ask for them as
+  `addResource` plus workflows and specs. The copy shares the source's art until you change it with the image tools; place it
+  with a later step or proposal.
+- The same workflow on other components ("give these rocks the new Deep Rescan, 1 Ingots cheaper"): ask Game Chat to copy the
+  workflow; that is one `copyWorkflow` step per target, with only the differences. Name the copy if the target already has a
+  workflow of that name. A copy of something that changed since Game Chat proposed it is refused; ask again.
 - Give each dialog state on a component its own workflow name; a duplicate name on one component level is refused.
 - One voice per story text beat: a character's line ("MARA: Then I'll take my chances in the snow.") or narration ("She turns
   back to the dark."), never both in one beat, never two characters. A beat is one caption and one voice-over clip; write a line
@@ -208,6 +221,9 @@ A story that is not repeating counts as a cut-scene unless told otherwise, and a
 - `generate_image` (or `revise_image` from an existing URL) makes a **candidate**; nothing changes until
   `apply_image` with **both** `imageUrl` and `mediaUploadId`. An image the user gives as a web link: `apply_image` with
   the URL alone downloads it into the game's library first and sets it; `import_media` keeps it for later.
+- Run `apply_image` on its own, not in the same parallel batch as `generate_image` or `revise_image`: a write sent beside a
+  generation has lost its connection (ECONNRESET) before it reached the server. If `apply_image` fails with a connection error,
+  retry it once on its own; it is safe to repeat.
 - **A click area over art already in the scene:** when the picture is painted into the location background and the
   component only needs to be tappable, `apply_image` with `blank: true` on `resourceIcon` (no `imageUrl`, no
   `mediaUploadId`). The scene, HUD and inventory draw no picture; the tile stays clickable; the palette keeps the
