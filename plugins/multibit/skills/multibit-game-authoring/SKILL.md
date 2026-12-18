@@ -167,6 +167,8 @@ a choice. `get_story` shows it as `auto-continue beat N: auto-continues to rsc#X
 for the bare one); it is not a choice, so never use the choice ops on it. In the game, Skip skips only the current part, replaying
 part 1 from the story log plays the whole series again, and the game stops a chain after 12 hand-offs with no player input. The
 editor preview never hands off: check the chain with `get_story_graph` and a playtest. Recipe: `search_config_docs` "motion comic".
+After editing a story's end, check for a "Story ends N s after its last visible layer" warning and propose `trimStoryToContent`; ASK the user first
+when the trim would clip audio or particles (`toLastVisibleLayer: true`), or the story auto-continues with narration still playing.
 
 ### Captions that run on their timer
 
