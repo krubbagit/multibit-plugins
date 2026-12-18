@@ -197,10 +197,11 @@ There is no separate "new location" button. A new Place is made by adding an **E
 - **Choices and branches:** in the story editor, select a text beat, open the **Actions** tab and set it to
   **Choose One**. **New story…** adds a choice that leads to a new story, **Travel to…** adds a choice that takes the
   player to a place, and the reward picker adds a choice that gives an item. In chat, ask Game Chat for the choice.
-- **Play the next story with no click (auto-continue):** ask Game Chat ("make part 1 move on to part 2 when it ends,
-  with no tap"). The story editor does not set this up yet; a story that auto-continues shows its Actions tab with no
-  matching choice type, so leave that tab alone there. The editor preview never moves on to the next story: try the
-  chain in the game.
+- **Play the next story with no click (auto-continue):** in the story editor, select the last text beat, open the
+  **Actions** tab, set it to **Auto-continue to next story** and pick the story (**Set next story**). For nothing on
+  screen, use the toolbar button **Add invisible auto-continue at end** instead. Or ask Game Chat ("make part 1 move on
+  to part 2 when it ends, with no tap"). The story must not repeat, and it cannot also offer Choose One choices. The
+  editor preview never moves on to the next story: try the chain in the game.
 - **See the branches:** **Manage Sequences**, then **Story map** (or the **Story map** button in the story editor)
   shows how the game's stories link, where each one plays, and problems such as dead ends and empty stories.
 
