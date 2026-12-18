@@ -12,7 +12,9 @@ location), changed by **actions** (workflows) with rules (specs).
   between them with travel buttons.
 - Time is **real-time** (actions take seconds and factories loop, with up to 24 h of catch-up when the player returns)
   or **turn-based** (actions take turns). The choice is per game.
-- **Stories** are narrated cut-scenes: images, text, voice-over, music and particle effects. A story beat can offer
+- **Stories** are images, text, voice-over, music and particle effects, played as one of three types: an **Overlay**
+  (dialogue and characters over the live game), a **Cut scene** (takes over the screen: intros, endings) or a **Scene
+  effect** (weather, ambience and sound inside the scene). A story beat can offer
   **choices**: one leads to another story (branching dialogue), one travels to a place, one gives an item. The
   **story map** in the editor shows how a game's stories branch and where they happen.
 - A **HUD** shows counters, progress bars and buttons. The design is up to the game.
@@ -45,7 +47,7 @@ location), changed by **actions** (workflows) with rules (specs).
 | Huge numbers (idle games past billions) | quantities stop at about 2.1 billion | Tier conversions (1,000 Watts → 1 Megawatt); prestige by research tiers |
 | A dialogue choice that appears only when the player has an item or stat | every choice on a beat is always shown; a choice has no requirement of its own | Gate which story plays (a Play Story on an NPC or place can require items or stats), or award a marker from an earlier choice and branch on it later |
 | Procedural worlds | the world is authored | Random node types and weighted loot add variety inside authored places |
-| Precise per-pixel animation | stories animate with keyframes; scenes are static art | Story cut-scenes with keyframes and particles for big moments |
+| Precise per-pixel animation | stories animate with keyframes; scenes are static art | Cut scenes and Overlays with keyframes and particles for big moments; a Scene effect for living weather |
 
 Never say "MultiBit can't do that" without checking. If unsure, search the engine docs first, and say what you
 checked. When something is truly missing and the user cares, offer feedback (`feedback.md`).

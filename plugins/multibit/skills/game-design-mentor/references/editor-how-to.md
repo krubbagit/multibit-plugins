@@ -190,6 +190,10 @@ There is no separate "new location" button. A new Place is made by adding an **E
   create one by name.
 - Full timeline editing (images, keyframes, voice, particles) happens in the admin story editor: **Edit story**, or
   **Open full story editor** after creating one. You can also do it here in chat through the MultiBit tools.
+- **How it plays:** **Manage Sequences**, open the sequence, then pick a card under **How does this story play?**:
+  **Overlay** (over the live game; a new story starts as one that fills the screen), **Cut scene** (takes over the
+  screen on a solid backdrop, blocks taps, never repeats) or **Scene effect** (part of the scene: weather, ambience).
+  The panel then shows only that type's options. In chat, ask Game Chat for the type by name.
 - **Choices and branches:** in the story editor, select a text beat, open the **Actions** tab and set it to
   **Choose One**. **New story…** adds a choice that leads to a new story, **Travel to…** adds a choice that takes the
   player to a place, and the reward picker adds a choice that gives an item. In chat, ask Game Chat for the choice.
