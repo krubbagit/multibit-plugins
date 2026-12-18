@@ -71,6 +71,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 | How a game's stories link (branching dialogs: which choice leads where, dead ends, orphans, placeholders) | `get_story_graph` (whole game, or `root` + `depth` for one neighbourhood) |
 | Particle presets and what each knob does (add and edit particle layers through Game Chat proposals) | `list_particle_presets`, `describe_particle_effect` |
 | See a story's frames (particles, before or after applying a proposal): 2-3 links at chosen times; after any particle change, open each link and compare the frame with the user's words; at most 3 tweak rounds | `preview_story` |
+| A Game Chat proposal again (status, validation, plan, diff), e.g. after a lost reply; read-only | `get_proposal` |
 | Every exact mention of a word | `search_story_text` |
 | Design intent (pillars, characters, world) | `list_design_cards`, `get_design_card` |
 | Tag vocabulary (stats, capabilities, slots) | `list_tags` |
@@ -92,6 +93,8 @@ was changed. Other `llm.*` kinds say in the error when to retry once.
    lost connection (ECONNRESET, timeout), call it once more with the same decision: it is safe, because a decision that already
    landed answers "Proposal already decided" and changes nothing. If it answers that the agent is restarting and the proposal
    "was not approved", wait a few seconds and call `decide_proposal(Approve)` again: nothing was recorded.
+   If a `send_game_message` reply was lost or cut off, or you want to re-read a proposal before deciding, `get_proposal` with
+   its id prints the proposal again (status, validation, plan and diff) without changing anything.
 3. Only on a partial apply: follow the reply's `Next:` lines. They name the group anchor id to pass: `apply_remaining`, or
    `bind_step` (offered only for a step whose ids it can check) to mark a step done with an existing entity. When the reply says
    the apply stopped because the agent was restarting, wait a few seconds and call `apply_remaining` with the same id; nothing is
@@ -144,6 +147,15 @@ Choices are made through Game Chat proposals, never by editing config directly.
    LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
    `editStoryText`, and check `get_story_graph` for stories nobody links to. `writeStory` is for a new story or an empty placeholder;
    a story with content is changed in place (see the next section), never rewritten.
+5. A story cannot yet hand off to the next story on its own when it ends: neither Game Chat nor the story editor sets that up. Link
+   two stories with a Choose One beat that has one `nextStory` choice ("Continue"); the player taps it.
+
+### Captions that run on their timer
+
+Every story beat waits for a tap by default. For a motion comic or any story that should play by itself, ask Game Chat for a story whose
+captions advance on their timer ("pause": false on the `writeStory` step; one beat can still wait with its own pause). Give each beat a
+`durationMs` long enough to read (about 18 characters a second). A beat with choices always waits for the pick, whatever its `pause` says. To change one beat of an
+existing story, `editStoryText` takes `pause`.
 
 ### Change an existing story in place (never rewrite it)
 
@@ -159,23 +171,28 @@ asked to start over, after showing them its `deletes:` line.
 
 To change one picture or one track of an existing story, ask Game Chat in plain words with the story's rsc# and the numbers `get_story` prints (beat number, `trackId`, layer id when a beat has several pictures). Game Chat proposes `setStoryPicture` (the background or one beat's picture: set a library image, remove it, or "make the background fill the scene") or `editStoryAudio` (replace the clip, volume, offset, fit the beat, remove). Everything else in the story stays as it was. Rules:
 1. Read `get_story` first; name the rsc#, the target and the library media id (from `list_media_library`). At most 5 stories per message. For a character portrait name an image made for this story's scene (see §4 Images), never the character's reference image.
-2. After approving, check the result with `preview_story`; add `&h=540` to a link to see a story with a background in a 16:9 window.
+2. After approving, check the result with `preview_story`; it returns links, not a picture, so open one and screenshot it; add `&h=540` to a link to see the story in a 16:9 window.
 3. If the apply says the story "changed after the proposal", ask again: someone changed that picture or track in between.
 4. To make an existing story play once, ask for it ("make Snow play only once"): Game Chat uses `maxShows 1`.
 5. Moving an audio track to another beat, audio fades and looping still need the story editor. Moving or resizing any layer and animating one do not: see below.
+6. Two pictures on one beat (a prop over a portrait, a second character): ask Game Chat to add another picture to that beat (`setStoryPicture` with `add`). It starts on top of the beat's picture; the result names its new layer id, so a later step or request places or animates it by that id.
 
 
 ### Where a layer stands (`setStoryLayer`)
 
-Game Chat can move, resize, centre, scale, turn or fade any layer a story already has. Captions: "put the text of beat 2 at the top", "put every caption of rsc#N at the bottom" (presets default, top, centre, bottom), "centre the text". Pictures: "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). Text boxes and particle layers: name their layer id from `get_story` (a burst only moves its point). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`: every layer prints the same placement string, and `setStoryLayer` takes the same fields. At most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene), and a layer that moves by keyframes on an axis keeps that axis: change its motion with `animateStoryLayer`. Do not ask for an image: this op needs no media.
+Game Chat can move, resize, centre, scale, turn or fade any layer a story already has. Captions: "put the text of beat 2 at the top", "put every caption of rsc#N at the bottom" (presets default, top, centre, bottom), "centre the text". Pictures: "stand the portrait in beat 1 of rsc#N on the bottom edge", "put every portrait of rsc#N on the bottom of the stage" (`allBeats`) or "make the picture in beat 2 smaller, height 35" (percent of the stage). Text boxes and particle layers: name their layer id from `get_story` (a burst only moves its point). We recommend portraits that stand on the **bottom edge of the stage**, with the caption drawn over them. The reason: the caption box can be anywhere and its size and place are dynamic (they depend on the text and the screen), so never place a portrait relative to the caption; a portrait 12 % above the bottom floats mid-stage on a wide screen. This is a recommendation, not a rule: if the designer wants another place, do it. Read the current place in `get_story`: every layer prints the same placement string, and `setStoryLayer` takes the same fields. At most 5 stories per message; a beat with several pictures needs the layer id; the background cannot be moved (it always covers the scene), and a layer that moves by keyframes on an axis keeps that axis: change its motion with `animateStoryLayer`. Do not ask for an image: this op needs no media. A picture that sits off-centre or spills past the stage sideways has a box that is not its own shape: ask Game Chat to fit the picture's shape (`fitMedia`; `aspectRatio` = width / height sets one directly). A placement the layer already has is reported as a warning and skipped, not refused, so there is nothing to retry.
 
 ### Animating a picture, the background or a text box (`animateStoryLayer`)
 
-Game Chat can animate one layer of an existing story with keyframes. Ask in plain words with the rsc#, the beat number and the layer: "slide the portrait in beat 2 of rsc#N in from the left", "fade the background of rsc#N out at the end", "shake the picture in beat 3 at 1.2 s", "zoom slowly into the background", "take the animation off beat 2's picture". Presets: slide in/out (from an edge), fade in/out, zoom in/out, pulse, shake, pan. For exact motion give keyframes (time in ms inside the layer, value, easing). A new animation is merged with the layer's existing motion: a fade-in then a fade-out both stay. `get_story` shows each layer's existing `keyframes:`; check the result with `preview_story`. A picture that slides (has x or y motion) can no longer be moved on that axis with `setStoryLayer`; place it first, then animate it.
+Game Chat can animate one layer of an existing story with keyframes. Ask in plain words with the rsc#, the beat number and the layer: "slide the portrait in beat 2 of rsc#N in from the left", "fade the background of rsc#N out at the end", "shake the picture in beat 3 at 1.2 s", "zoom slowly into the background", "take the animation off beat 2's picture". Presets: slide in/out (from an edge), fade in/out, zoom in/out, pulse, shake, pan. For exact motion give keyframes (time in ms inside the layer, value, easing). A new animation is merged with the layer's existing motion: a fade-in then a fade-out both stay. `get_story` shows each layer's existing `keyframes:`; check the result with `preview_story`. A picture that slides (has x or y motion) can no longer be moved on that axis with `setStoryLayer`; place it first, then animate it. A shake can be small and steady: give its size (`amplitude`, in the layer's x unit: 1 on a px layer, 0.1 on a % layer is a hand tremble) and an even number of `swings` (2 to 58).
+
+### Flashes and fades over a story (`addStoryOverlay`)
+
+A white flash, a fade to black or a fade in from a colour is a full-stage colour over an existing story, not a picture and not a new beat: ask Game Chat with the rsc#, the colour, the effect and when ("a white flash at the start of beat 4 of rsc#N", "fade rsc#N to black over the last second of beat 6", "fade in from black at the start"). Effects: flash (default 600 ms), fade to the colour, fade from the colour, or hold the colour. It sits above the pictures and below the captions, needs no image, and leaves beat numbers alone. Check with `preview_story`.
 
 ### Text boxes over a beat
 
-To show extra text over part of a beat (a sound cue such as `<knock, knock, knock>`, a sign, an aside) while the beat's own text stays, ask Game Chat with the rsc#, the beat number from `get_story`, the exact text, the time and the place: "in rsc#N beat 3, show `<knock, knock, knock>` right of centre from 17.3 s to 19.3 s" (`addStoryText`; times become an offset into the beat, place and size are % of the stage with an anchor). The box must end inside its beat and be shorter than it; the text shows exactly as typed. `get_story` lists each box under its beat as `text box: ... layer N`; to reword or retime one ask with that layer id (`setStoryTextBox`), to place or size it the same way (`setStoryLayer`), to take it away `removeStoryText`. A box has no beat number, so beat numbers never shift, and retiming a beat keeps its boxes at the same offset. A beat's own text is still `editStoryText`. Check with `preview_story`.
+To show extra text over part of a beat (a sound cue such as `<knock, knock, knock>`, a sign, an aside) while the beat's own text stays, ask Game Chat with the rsc#, the beat number from `get_story`, the exact text, the time and the place: "in rsc#N beat 3, show `<knock, knock, knock>` right of centre from 17.3 s to 19.3 s" (`addStoryText`; times become an offset into the beat, place and size are % of the stage with an anchor). The box must end inside its beat and be shorter than it; the text shows exactly as typed. `get_story` lists each box under its beat as `text box: ... layer N`; to reword or retime one ask with that layer id (`setStoryTextBox`), to place or size it the same way (`setStoryLayer`), to take it away `removeStoryText`. A box takes its beat's look unless you ask for another: text colour, background (or none, for text with no box), border, and size (`scale`, 2 = twice as big). A sound cue such as `<DONNNG>` usually reads best big and boxless. A box has no beat number, so beat numbers never shift, and retiming a beat keeps its boxes at the same offset. A beat's own text is still `editStoryText`. Check with `preview_story`.
 
 ### Hide the speaker while a story plays
 
@@ -328,7 +345,11 @@ Voice-overs:
   description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
   `workflowGuid`, or by name: `workflowName` + `resourceId` or `componentName`, adding `level` when two levels share the
-  workflow name) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. Names are exact
+  workflow name) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. **Length and loop come from
+  the level's stored `audioDurationSec` and `audioLoop`**, not from the tool: with none set a sound effect is about 2 s. For a bed
+  (wind, crickets, music) ask Game Chat to set the length (and loop) on the description first, e.g. "set level 1 of X: audioDurationSec 17.5",
+  then generate; keep it at most the story's length, because a track that runs past the story end makes Game Chat lengthen the story.
+  A sound for a story only has no component of its own, so author the description on any spare level, generate, then `keep_sound`. Names are exact
   (case-insensitive); an ambiguous name is refused with the candidates, so pass `resourceId` or `workflowGuid` then.
   `query_game_config` mode `detail` lists each workflow's guid and its sound (`set`, `description only`, `none`).
   One clip on many workflows (every rock's Mine and Rescan): one Game Chat message with the media id ("set the sound of
