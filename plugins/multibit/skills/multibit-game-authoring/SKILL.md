@@ -213,6 +213,10 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
 | Scene effect (`sceneEffect`) | Part of the scene, under the HUD; pans and zooms with it. Never pauses other stories or the music, never blocks taps, no skip button or timer. Usually repeats forever. | Weather, ambience, background sound |
 
 - Ask by name: "write rsc#N as a Cut scene", "make it an Overlay". Weather or a music bed is `kind: sceneEffect` with `loop: forever`.
+- **Change the type of a story that already has content** with plain words ("make rsc#N a Cut scene", "make rsc#N fill the screen"):
+  Game Chat proposes `setStoryType`, which changes only how it plays; text, pictures, sound and timing stay. Its diff reads
+  `type: Overlay → Cut scene`. Never accept a `writeStory` rewrite for a type change. If Game Chat does not know `setStoryType`
+  (an older agent), say so to the user; the story editor's **How does this story play?** cards do the same.
 - After the proposal is applied, read `get_story`: its `type:` line (above `chrome:`) shows the type the story will play as and the
   stage shape, e.g. `type: Cut scene · stage: game's shape` or `type: Overlay · stage: Fill the screen`.
 - **Explicit settings win.** `blockTaps`, `loop`, `depth`, `exclusive` and `stageFit` in the same request override the type. When they
