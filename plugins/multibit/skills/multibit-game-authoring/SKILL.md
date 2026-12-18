@@ -193,7 +193,7 @@ A dialog story that shows a character's full portrait over the live scene shows 
 - Do not add a layer and then edit or remove that same new layer in one proposal: put the values in the add step.
 - To move or resize a particle layer's region (a burst: its point), ask with its `layerId` (`setStoryLayer`).
 - Weather that plays whenever the player is at a place is its own Lore: a silent looping story
-  (`writeStory` loop `forever`), the atmosphere on it, then `assignLocationStory` with the Location's `loc#`;
+  (`writeStory` with `kind: sceneEffect` and loop `forever`), the atmosphere on it, then `assignLocationStory` with the Location's `loc#`;
   never award it from a workflow. Ask Game Chat for it in one compound.
 - After any particle change, call `preview_story` at 2-3 times inside the layer's window (it also works on a proposal
   before it is applied: pass `proposalId`), open each link, and compare the frame with the user's words; at most 3
@@ -201,18 +201,31 @@ A dialog story that shows a character's full portrait over the live scene shows 
   check the numbers. A link opens once the page reports `html[data-frame=ready]`; links for a private game or a
   proposal carry a preview code that expires in 60 minutes.
 
-### Cut-scene or in-scene dialog
+### Story types: Overlay, Cut scene, Scene effect
 
-A story that is not repeating counts as a cut-scene unless told otherwise, and a cut-scene pauses the Location's sound and weather.
+Every story plays as one of three types, the same three cards as the editor's **How does this story play?** panel.
+When you ask Game Chat to write a story, name the type (the proposer's field is `kind`: `overlay`, `cutscene` or `sceneEffect`).
 
-| Kind | `exclusive` | Background | Result |
-|---|---|---|---|
-| Cut-scene | true | yes | Pauses location sound and weather, covers the scene |
-| In-scene dialog | false | none, `imageLayout: overlay` | Characters and text over the live scene; sound and weather continue |
+| Type (`kind`) | How it plays | Use it for |
+|---|---|---|
+| Overlay (`overlay`) | Characters and text over the live game, above the HUD. A new one fills the screen. Optional dim behind it; it pauses other stories and quiets the music unless asked not to (`exclusive: false`); blocking taps is optional (on by default for a new story; ask for `blockTaps: false` to let the player click the scene). | Dialogue, characters talking in the scene, tutorials, pop-ups |
+| Cut scene (`cutscene`) | Takes over the screen on an opaque backdrop (black by default) in the game's shape. Pauses other stories, quiets the music, blocks taps, never repeats. | Intros, endings, big story moments |
+| Scene effect (`sceneEffect`) | Part of the scene, under the HUD; pans and zooms with it. Never pauses other stories or the music, never blocks taps, no skip button or timer. Usually repeats forever. | Weather, ambience, background sound |
 
-- For a dialog over the live scene, ask for `exclusive: false`, no background and `imageLayout: overlay`. `blockTaps` is a separate
-  setting, on by default for a new story: ask for it off when the player should be able to click the scene during the dialog.
-- A story that plays only on first arrival: ask for `maxShows: 1`.
+- Ask by name: "write rsc#N as a Cut scene", "make it an Overlay". Weather or a music bed is `kind: sceneEffect` with `loop: forever`.
+- After the proposal is applied, read `get_story`: its `type:` line (above `chrome:`) shows the type the story will play as and the
+  stage shape, e.g. `type: Cut scene · stage: game's shape` or `type: Overlay · stage: Fill the screen`.
+- **Explicit settings win.** `blockTaps`, `loop`, `depth`, `exclusive` and `stageFit` in the same request override the type. When they
+  change the type, the proposal warns and names the type the story will actually play as (for example a `cutscene` with
+  `stageFit: 1` plays as an Overlay). Read that warning before you approve; leave those settings out unless the user asked for them.
+- `stageFit`: 1 fills the screen, 0 keeps the game's shape. A Scene effect ignores it.
+- Without a `kind`, a new story is an Overlay in the game's shape with taps blocked and no backdrop, and because it does not repeat it
+  still pauses other stories and quiets the music unless you ask for `exclusive: false`. An existing story keeps its settings.
+- For character pictures over the live scene ask for `imageLayout: overlay` and no background; a background covers the scene.
+- A story that plays only on first arrival: ask for `maxShows: 1` (any type).
+- The `kind` field and the `type:` line need the matching agent release. If Game Chat refuses `kind` or `get_story` prints no
+  `type:` line, the agent is older: ask for the settings instead (Cut scene: `exclusive: true`, a background, `blockTaps: true`;
+  dialog over the scene: `exclusive: false`, no background, `imageLayout: overlay`).
 
 ## 4. Images
 
@@ -327,9 +340,9 @@ Voice-overs:
 - To change or remove a track, read `get_story` for its `trackId` and put the id in your message ("on Snow, replace track 1 with clip #9020 and fit the beat", "remove track 2"): Game Chat proposes `editStoryAudio`. `fitBeat` only lengthens a beat, never shortens it. A clip with no stored length that is not an MP3 needs its length in seconds.
 - A clip longer than its beat overlaps the next one. Ask for `addStoryAudio` with `fitBeat: true`: it lengthens the beat to fit the
   clip. `offsetMs` starts a second clip later in the same beat. `generate_voice_over` returns the clip length.
-- A Location has one background sound. For music or a second sound, ask for a silent story that repeats forever, with the clip
-  looping on it from 0, assigned with `assignLocationStory`. It pauses during a
-  cut-scene and then starts again from the beginning of the clip.
+- A Location has one background sound. For music or a second sound, ask for a silent Scene effect story that repeats forever, with the clip
+  looping on it from 0, assigned with `assignLocationStory`. It pauses while a story that pauses other stories plays (a Cut
+  scene, or an Overlay that pauses others) and then starts again from the beginning of the clip.
 
 ## 6. Locations and HUD
 
