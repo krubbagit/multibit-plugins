@@ -16,7 +16,8 @@ location), changed by **actions** (workflows) with rules (specs).
   (dialogue and characters over the live game), a **Cut scene** (takes over the screen: intros, endings) or a **Scene
   effect** (weather, ambience and sound inside the scene). Pictures and text boxes can slide, fade, zoom or shake; a white
   flash or a fade to or from a colour covers the stage; captions can wait for a tap or run on their timer, so a story can
-  play by itself like a motion comic. A story beat can offer
+  play by itself like a motion comic. A story can **auto-continue**: when it ends, the next story plays on the same
+  stage with no click, so a long cut scene or motion comic can be a series of short, easy-to-edit stories. A story beat can offer
   **choices**: one leads to another story (branching dialogue), one travels to a place, one gives an item. The
   **story map** in the editor shows how a game's stories branch and where they happen.
 - A **HUD** shows counters, progress bars and buttons. The design is up to the game.
@@ -30,6 +31,7 @@ location), changed by **actions** (workflows) with rules (specs).
 | Buying and selling, a shop | Currency + Buy/Sell; shop stock on a location |
 | Exploring places | Locations + Navigation (travel buttons); locks via required items on the travel |
 | Characters to talk to | Interactable with a story (PlayStory/Open); Lore for dialogue lines |
+| A motion comic or a long cut scene in parts | Short stories that **auto-continue** into each other (no tap between parts); the last part can end on a Choose One ("Watch again") |
 | Branching dialogue, choose-your-path stories | Story choices: a **next story** choice chains stories into a dialogue tree, a **travel** choice takes the player to a place, an **award** choice gives an item or a character class; `get_story_graph` shows the branches |
 | Choices that remember what the player did | A choice awards a marker item; later stories, travels and quests require it (or its absence) |
 | Quests and goals | Quest + Complete (required items/stats), Achievements, Tracking meters on the HUD |

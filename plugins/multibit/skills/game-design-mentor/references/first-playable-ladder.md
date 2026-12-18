@@ -45,7 +45,8 @@ idea applies to any genre: **the player must be able to reach and use everything
 5. A second location with its own story beat.
 6. A first branch: a story beat with two choices, each leading to its own short story (or one travelling to a
    place).
-7. Then widen: more chapters, side quests, an ending story.
+7. Then widen: more chapters, side quests, an ending story. A long intro or ending can be a few short stories that
+   auto-continue into each other (no tap between them).
 
 ## When the user wants to jump ahead
 

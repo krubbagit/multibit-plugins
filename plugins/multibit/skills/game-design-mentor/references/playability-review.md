@@ -19,7 +19,7 @@ Run it only after the user says yes. Report what you checked as well as what you
 | Travel buttons and their locks | `resources` with `rscType: Navigation`, then `get_component_config` on each |
 | One item's full rules | `query_game_config` mode `detail`, or `get_component_config` |
 | Stories and where they are attached | `list_stories` (shows "unreachable" for stories attached to nothing) |
-| How stories branch (choices, dead ends, orphans, empty placeholders) | `get_story_graph` |
+| How stories branch (choices, auto-continue links, dead ends, orphans, empty placeholders, auto-continue loops) | `get_story_graph` |
 | Engine rules you are unsure of | `search_config_docs` |
 
 ## 2. Trace
@@ -42,7 +42,9 @@ Watch for these common blockers:
 - **Unaffordable:** a price larger than anything the player can earn before they need it, or currency that nothing
   awards.
 - **Draft content:** a draft workflow is hidden from players until published.
-- **Unattached story:** a story nothing plays, and no story choice leads to.
+- **Unattached story:** a story nothing plays, and no story choice or auto-continue leads to.
+- **Auto-continue loop:** stories that all auto-continue into each other in a ring (`get_story_graph` lists it as
+  `auto-continue loop`). The player can never stop it; make one link a Choose One choice ("Watch again").
 - **Empty branch:** a story choice that leads to a placeholder story with no content yet, or to a deleted place.
 - **Quest with no Complete**, or a Complete that needs a stat nothing raises.
 

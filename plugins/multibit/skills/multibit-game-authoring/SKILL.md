@@ -68,7 +68,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 | One component's full raw JSON | `get_component_config` |
 | How does the engine work / authoring rules (works without a game) | `search_config_docs` |
 | A story, exactly | `get_story`; all stories: `list_stories` |
-| How a game's stories link (branching dialogs: which choice leads where, dead ends, orphans, placeholders) | `get_story_graph` (whole game, or `root` + `depth` for one neighbourhood) |
+| How a game's stories link (branching dialogs: which choice leads where, auto-continue links, dead ends, orphans, placeholders, auto-continue loops) | `get_story_graph` (whole game, or `root` + `depth` for one neighbourhood) |
 | Particle presets and what each knob does (add and edit particle layers through Game Chat proposals) | `list_particle_presets`, `describe_particle_effect` |
 | See a story's frames (particles, before or after applying a proposal): 2-3 links at chosen times; after any particle change, open each link and compare the frame with the user's words; at most 3 tweak rounds | `preview_story` |
 | A Game Chat proposal again (status, validation, plan, diff), e.g. after a lost reply; read-only | `get_proposal` |
@@ -147,15 +147,33 @@ Choices are made through Game Chat proposals, never by editing config directly.
    LAST beat, its own choices, which `writeStory` writes as a Choose One, at most 6; one compound can sketch two dialog levels) or
    `editStoryText`, and check `get_story_graph` for stories nobody links to. `writeStory` is for a new story or an empty placeholder;
    a story with content is changed in place (see the next section), never rewritten.
-5. A story cannot yet hand off to the next story on its own when it ends: neither Game Chat nor the story editor sets that up. Link
-   two stories with a Choose One beat that has one `nextStory` choice ("Continue"); the player taps it.
+5. To move on to the next story with no tap when a story ends, use auto-continue (next section), not a one-choice "Continue" beat.
+
+### Auto-continue (the next story with no click)
+
+A story can hand off to the next story by itself: when it ends, the next one plays on the same stage. Use it for a motion comic
+or a long cut scene split into short parts. Ask Game Chat in plain words; it proposes these ops:
+- **`setStoryAutoContinue { resourceId, next?, beat?, keepText?, pause? }`.** Without `beat`, it adds an invisible hand-off at the
+  end (nothing shows, the story's length does not change) or retargets the one the story has. With `beat`, that text beat carries
+  it and stays on screen. A beat whose only choice is a single nextStory "▸"/"Continue" is converted in place and keeps its target
+  (omit `next`); `keepText: false` blanks its text (use it for a "▸" box). `pause` is off by default (no tap).
+- **`clearStoryAutoContinue { resourceId }`** removes it (an invisible one is deleted; a beat with text becomes a plain beat).
+- **`writeStory` `beats[i].next`** (rsc# or `$stepN.resourceId`) writes the same hand-off in a new story; a beat with only `next`
+  is the invisible hand-off. Use step-level `pause: false` so the captions run on their timers.
+Rules: it fires when the **whole story** ends (not when its beat ends); one per story; never in a story that has Choose One choices
+(the last part of a series keeps its choices, e.g. "Watch again"); never on a story that repeats (loop must be off); the target must be
+a story (Lore). Never make a ring where every link auto-continues: `get_story_graph` flags it as `auto-continue loop`; one link must be
+a choice. `get_story` shows it as `auto-continue beat N: auto-continues to rsc#X when the story ends, no click` (`(invisible: no text)`
+for the bare one); it is not a choice, so never use the choice ops on it. In the game, Skip skips only the current part, replaying
+part 1 from the story log plays the whole series again, and the game stops a chain after 12 hand-offs with no player input. The
+editor preview never hands off: check the chain with `get_story_graph` and a playtest. Recipe: `search_config_docs` "motion comic".
 
 ### Captions that run on their timer
 
 Every story beat waits for a tap by default. For a motion comic or any story that should play by itself, ask Game Chat for a story whose
 captions advance on their timer ("pause": false on the `writeStory` step; one beat can still wait with its own pause). Give each beat a
 `durationMs` long enough to read (about 18 characters a second). A beat with choices always waits for the pick, whatever its `pause` says. To change one beat of an
-existing story, `editStoryText` takes `pause`.
+existing story, `editStoryText` takes `pause`. To join several such stories with no tap between them, see "Auto-continue" above.
 
 ### Change an existing story in place (never rewrite it)
 
@@ -188,7 +206,7 @@ Game Chat can animate one layer of an existing story with keyframes. Ask in plai
 
 ### Flashes and fades over a story (`addStoryOverlay`)
 
-A white flash, a fade to black or a fade in from a colour is a full-stage colour over an existing story, not a picture and not a new beat: ask Game Chat with the rsc#, the colour, the effect and when ("a white flash at the start of beat 4 of rsc#N", "fade rsc#N to black over the last second of beat 6", "fade in from black at the start"). Effects: flash (default 600 ms), fade to the colour, fade from the colour, or hold the colour. It sits above the pictures and below the captions, needs no image, and leaves beat numbers alone. Check with `preview_story`.
+A white flash, a fade to black or a fade in from a colour is a full-stage colour over an existing story, not a picture and not a new beat: ask Game Chat with the rsc#, the colour, the effect and when ("a white flash at the start of beat 4 of rsc#N", "fade rsc#N to black over the last second of beat 6", "fade in from black at the start"). Effects: flash (default 600 ms), fade to the colour, fade from the colour, or hold the colour. It sits above the pictures and below the captions, needs no image, and leaves beat numbers alone. Asking again for the same window replaces that overlay instead of adding a second; that is also how to repair an older overlay that only dimmed the stage, washed out, or did not show. Check with `preview_story`.
 
 ### Text boxes over a beat
 
