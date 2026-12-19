@@ -39,6 +39,7 @@ For step-by-step help with doing things by hand (adding components, new location
 - **Scene / HUD:** switches between editing this place and its items, and editing the buttons and counters around the
   screen edges.
 - **Undo / Redo:** undo their own edits made in the editor.
+- **📖 Stories ▾** (Scene view): every story that plays at this place; preview, edit, add or make a new one there.
 
 **Getting back into Edit Mode while playing:** open the game menu, then choose **Edit this Game**.
 

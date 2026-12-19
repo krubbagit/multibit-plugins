@@ -184,7 +184,18 @@ There is no separate "new location" button. A new Place is made by adding an **E
 
 ## Stories
 
-- **New story:** **＋ Create Component**, then **Story**. Fill in the dialog lines. Under **When it plays**, choose
+- **See, preview and add a place's stories: 📖 Stories ▾.** In Edit Mode on the **Scene** view, the bar's **📖 Stories ▾**
+  lists every story that can play at this place, grouped **On arrival**, **Running in the background**, **Kept here, not
+  auto-playing**, **When tapped** and **Given by something here**. Each row has **Edit** (opens the timeline editor in a new
+  tab; come back to the game tab and the list updates), **▶ Preview** (plays it here; nothing is saved or given), and on
+  arrival rows **Auto-play on/off** and **Remove** (Undo puts it back; the story itself is kept). At the bottom:
+  **+ Add existing story…** links a story that already exists, and **+ New story** asks for a name, **When does it play?**
+  (When the player arrives — once / Every time they arrive / Loops in the background / When they tap something here / Not
+  yet — keep it with this scene) and a type, then **Create & edit** opens the timeline editor. Start here when the user asks
+  "what plays here?" or wants a story at this place.
+- **A story that repeats on arrival must be a Scene effect** (Loops in the background picks it). A looping full-screen
+  Overlay or Cut scene on arrival never ends and locks the place.
+- **New story (other route):** **＋ Create Component**, then **Story**. Fill in the dialog lines. Under **When it plays**, choose
   **Place in scene (tap to play, replays)** or **Play when arriving at this Place (once)**.
 - **On a character or object:** property window, then **Add action**, then **Let this play a story.** Pick a story, or
   create one by name.
