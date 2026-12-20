@@ -51,7 +51,8 @@ live only after the owner deploys BizTycoonWeb.)
   (name, description, image) and each action's own **Save**.
 - **Undo / Redo** sit in the top bar and last for this editing session; leaving with ✕ clears them. A few steps can't
   be undone: a shop price, applying a generated sound, and an image that is already generating. A sound saved or applied
-  from the Build Assistant's sound widget clears the undo history too (a toast says so).
+  from the Build Assistant's sound widget, or a picture used from its image widget, clears the undo history too (a toast
+  says so).
 
 ## Add a component to the scene
 
@@ -103,6 +104,8 @@ Some items can't be moved:
 Open it with **✎** on a palette tile, or **✎ Edit** on a selected item.
 
 - **Name, description, image:** click **EDIT** (or the thumbnail), change the fields, then **Save Changes**.
+- **Change the picture it has:** ask the Build Assistant ("make the Sword icon rusty"). Its image widget opens
+  with your change filled in: check it, choose **Edit picture** (uses AI credit), then **Use this image**.
 - **Levels:** the level dropdown at the top. **Add Level** makes an upgrade tier. Higher levels reuse Level 1's
   picture until they get their own.
 - **Actions:** **Add action ▾** offers what fits the type. Examples:
