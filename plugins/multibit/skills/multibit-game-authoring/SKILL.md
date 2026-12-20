@@ -354,6 +354,12 @@ Voice-overs:
   custom voice in the voice-over page; you cannot approve one. The user listens to the previews in that page, then
   `save_character_voice` saves the chosen one (it uses a designed-voice slot).
 - `generate_voice_over` makes one draft clip; `apply_voice_over` adds it to the library. `list_voice_overs` lists existing clips.
+- Game Chat never makes a voice-over or picks a voice. A voice-over or voice request sent to `send_game_message` ("voice the
+  Arrival story", "give Mara a gravelly voice", "make the narrator sound older") comes back as a **voice redirect**: the resolved
+  story and speaker (or the character, or the narrator), the exact next calls (`get_story`, then `generate_voice_over` per line and
+  `apply_voice_over`; or `list_library_voices` / `pick_library_voice`; or `get_voice_style` / `save_voice_style`) and a link to the
+  app's AI Voice Tools or Design Cards page the user may open. Follow it rather than resolving the target again. Pass each line's
+  words without its caption `NAME:` prefix, with that character as `speaker`.
 - **Audio tags (ElevenLabs).** Put one or two tags per line where the delivery changes: `[laughs]`, `[laughs harder]`,
   `[starts laughing]`, `[wheezing]`, `[whispers]`, `[sighs]`, `[exhales]`, `[sarcastic]`, `[curious]`, `[excited]`, `[crying]`,
   `[snorts]`, `[mischievously]`, `[swallows]`, `[gulps]`. Sounds such as `[gunshot]`, `[applause]`, `[clapping]`, `[explosion]`
