@@ -362,7 +362,11 @@ Voice-overs:
   says which; a line of tags alone is refused. `direction` is skipped when the line already starts with a tag. The library shows
   the clean words; `list_voice_overs` shows the tagged `voice text` when you need to remake a clip.
 - Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
-  description through Game Chat (`send_game_message`: free; it comes back as a proposal, and Game Chat never generates).
+  description through Game Chat (`send_game_message` "set the sound description of X to '…'": free; it comes back as a
+  proposal, and Game Chat never generates). A general sound request ("a creak when you open the door") comes back as a **sound
+  redirect** instead of a proposal: the resolved target (level id or workflow guid), the stored and suggested descriptions, and
+  the exact next calls (save the suggested description through Game Chat when it differs, then `generate_sound` with the given
+  arguments, then `apply_sound` or `keep_sound`). Follow it rather than resolving the target again.
   Generate only on request: `generate_sound` with one explicit target (`resourceLevelId`, or `resourceId` + `level`, or
   `workflowGuid`, or by name: `workflowName` + `resourceId` or `componentName`, adding `level` when two levels share the
   workflow name) returns a draft URL, kind and duration; `apply_sound` with the same target sets it. **Length and loop come from
@@ -373,7 +377,7 @@ Voice-overs:
   (case-insensitive); an ambiguous name is refused with the candidates, so pass `resourceId` or `workflowGuid` then.
   `query_game_config` mode `detail` lists each workflow's guid and its sound (`set`, `description only`, `none`).
   One clip on many workflows (every rock's Mine and Rescan): one Game Chat message with the media id ("set the sound of
-  Mine and Rescan on every rock to media 225855") gives one proposal to approve; Game Chat stores the clip's URL. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target; then ask Game Chat to add it (`addStoryAudio`). Music goes on
+  Mine and Rescan on every rock to media 225855") gives one proposal to approve; Game Chat stores the clip's URL. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target (only a draft of this game: another game's clip or one with no game, such as an organization sample, reads "Sound clip not found."); then ask Game Chat to add it (`addStoryAudio`). Music goes on
   levels only. The game's **sound style** (`get_sound_style`; up to 500 characters: instruments, era, mood, what to avoid) is
   added to every generation. Save it with `save_sound_style` only when the user asks or approves the wording (empty clears
   it); the user can also edit it in the app on the game's Style page. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
