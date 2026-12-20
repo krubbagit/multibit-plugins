@@ -50,7 +50,8 @@ live only after the owner deploys BizTycoonWeb.)
 - **Edits save as you go.** There is no Save-all button. The exceptions are the property window's **Save Changes**
   (name, description, image) and each action's own **Save**.
 - **Undo / Redo** sit in the top bar and last for this editing session; leaving with ✕ clears them. A few steps can't
-  be undone: a shop price, applying a generated sound, and an image that is already generating.
+  be undone: a shop price, applying a generated sound, and an image that is already generating. A sound saved or applied
+  from the Build Assistant's sound widget clears the undo history too (a toast says so).
 
 ## Add a component to the scene
 
@@ -179,6 +180,9 @@ There is no separate "new location" button. A new Place is made by adding an **E
   2. Choose a **Kind** (Sound effect or Music) and a **Length**, then **Save sound settings**.
   3. Click **Generate sound**, which costs AI credit and shows the estimate first.
   4. Click **Apply**.
+- **Or ask the Build Assistant** ("a rainy ambience for this place", "a creak when you open the door"): it answers with a
+  **sound widget** for that place or action: edit the description, kind, loop and length, **Save**, **Generate** (AI credit),
+  then **Apply**, **Keep** (for a story) or **Discard**; **Pick from library** applies a clip the game already has.
 - **"Using placeholder art…" banner:** **Set art style** opens the art style page in the admin area. Set a style
   before generating backgrounds so the art matches.
 
