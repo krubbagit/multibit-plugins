@@ -30,11 +30,12 @@ location), changed by **actions** (workflows) with rules (specs).
 | Gathering and crafting | Harvestable nodes (Harvest) → Materials → Recipe (Craft) |
 | Buying and selling, a shop | Currency + Buy/Sell; shop stock on a location |
 | Exploring places | Locations + Navigation (travel buttons); locks via required items on the travel |
-| Characters to talk to | Interactable with a story (PlayStory/Open); Lore for dialogue lines |
+| Characters to talk to | NPC with a Play Story action (or an Interactable, for a thing rather than a person); Lore for dialogue lines |
 | A motion comic or a long cut scene in parts | Short stories that **auto-continue** into each other (no tap between parts); the last part can end on a Choose One ("Watch again") |
 | Branching dialogue, choose-your-path stories | Story choices: a **next story** choice chains stories into a dialogue tree, a **travel** choice takes the player to a place, an **award** choice gives an item or a character class; `get_story_graph` shows the branches |
 | Choices that remember what the player did | A choice awards a marker item; later stories, travels and quests require it (or its absence) |
 | Quests and goals | Quest + Complete (required items/stats), Achievements, Tracking meters on the HUD |
+| "Return to the blacksmith to finish the quest" | A quest is turned in from the Journal, or to an **NPC**: the quest's Complete names who, per stage, and the player finishes it from that NPC's popup. NPCs only, not Interactables; the NPC must stand in a place |
 | Turn-based fights | Enemy + Agro/CombatMove; gear, skills, stats (Health, XP), loot on defeat |
 | Character growth | Skills (Learn), stats and buffs, gear with attributes, character classes |
 | Randomness and loot | weighted outputs, chance, loot boxes |

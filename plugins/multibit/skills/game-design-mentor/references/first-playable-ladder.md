@@ -40,7 +40,7 @@ idea applies to any genre: **the player must be able to reach and use everything
 
 1. One location with an intro story that plays on arrival.
 2. One interactable character with a line of dialogue (a story).
-3. An item the player finds that a character wants (Quest + Complete).
+3. An item the player finds that a character wants (Quest + Complete, turned in to that NPC).
 4. Handing it in unlocks the travel to a second location.
 5. A second location with its own story beat.
 6. A first branch: a story beat with two choices, each leading to its own short story (or one travelling to a
