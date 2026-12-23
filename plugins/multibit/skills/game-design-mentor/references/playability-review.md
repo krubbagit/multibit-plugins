@@ -11,7 +11,7 @@ Run it only after the user says yes. Report what you checked as well as what you
 | Need | Call |
 |---|---|
 | What the player starts with | `query_game_config` entity `startResources`, filter `inventory: player` (and `character`, `global`) |
-| What each location holds | `startResources` with `inventory: location` / `placedOnNode` |
+| What each location holds | `startResources` with `placedOnNode: <place name>` (everything there, template items included); a capped list names the `offset` of its next page |
 | Shops | `startResources` with `inShop: true` |
 | All components with actions | `resources` with `hasWorkflows: true` |
 | Who makes X / spends X / needs X | `resources` with `producesResource`, `consumesResource`, `requiresResource` |
