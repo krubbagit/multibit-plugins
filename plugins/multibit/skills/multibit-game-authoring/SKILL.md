@@ -259,6 +259,8 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
   Game Chat proposes `setStoryType`, which changes only how it plays; text, pictures, sound and timing stay. Its diff reads
   `type: Overlay → Cut scene`. Never accept a `writeStory` rewrite for a type change. If Game Chat does not know `setStoryType`
   (an older agent), say so to the user; the story editor's **How does this story play?** cards do the same.
+- **Dim the scene behind an Overlay:** ask "dim the scene behind rsc#N to 60 %" (`setStoryType` with `dim: 0.6`, optional `dimColor`; 0 removes it).
+  It also blocks taps, and a story that repeats cannot be dimmed. Do not use a black background picture for this.
 - After the proposal is applied, read `get_story`: its `type:` line (above `chrome:`) shows the type the story will play as and the
   stage shape, e.g. `type: Cut scene · stage: game's shape` or `type: Overlay · stage: Fill the screen`.
 - **Explicit settings win.** `blockTaps`, `loop`, `depth`, `exclusive` and `stageFit` in the same request override the type. When they
@@ -292,12 +294,14 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
   `regenerate_component_image` with the user's `change`. It edits the current picture (sent as the reference), so the
   subject stays what it was. Never rebuild a prompt from the component's name with `generate_image`: that paints a
   different picture (a ruined foundation came back as a whole building that way). `mode: "fresh"` only when the user
-  asks to start over. `get_component_image` shows the stored description of the current picture; `apply_image` keeps it
+  asks to start over. For a scene item's icon or a place marker also pass `sceneLocation`; without it the edit does not see the
+  scene. `get_component_image` shows the stored description of the current picture; `apply_image` keeps it
   up to date.
 - For a scene item (building, stall, NPC, a Menu button such as Start Over) pass `sceneLocation` so it matches the
   location's background, **with `imageType: "transparent"`** and no `targetType: "resourceIcon"`: a scene reference is
   refused for icon framing ("A scene reference applies only to imageType transparent"). The result is still applied with
-  `apply_image` targetType `resourceIcon`. Leave `sceneLocation` out for portable items and HUD icons.
+  `apply_image` targetType `resourceIcon`. Pass the same `sceneLocation` (and `imageType: "transparent"`) to `revise_image`, or
+  each revision drifts from the scene's colours. Leave `sceneLocation` out for portable items and HUD icons.
 - In a background prompt, leave out anything the player finds, takes or moves. Make each a separate item. If one was painted in,
   remove it with `revise_image` before placing.
 - Get scene and story backgrounds approved **before** placing items or writing stories: a revised background shifts slightly, so
