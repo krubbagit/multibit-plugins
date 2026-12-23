@@ -128,6 +128,11 @@ Rules that save a round trip:
   plus its action as two beats.
 - "Only at this place": ask for a requirement of 1 of something that exists only there and cannot be picked up (an exit
   works), from the Location inventory, not consumed. Other places do not meet it; an unmet Play story button is hidden.
+- "Turn the quest in to someone": ask Game Chat "turn <quest> in to <NPC>, on every stage". It adds the NPC as a kept
+  requirement read from the Location on each quest level's Complete; the player then finishes the quest from the NPC's popup
+  and the Journal says "Return to <NPC>". It must be an NPC (not an Interactable) placed where the player can reach it, and
+  Auto Complete should stay off, or the quest can finish without the talk. A quest's level 2 and up is awarded automatically:
+  never ask for it as a reward.
 
 ### Branching dialogs
 

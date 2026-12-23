@@ -47,6 +47,10 @@ Watch for these common blockers:
   `auto-continue loop`). The player can never stop it; make one link a Choose One choice ("Watch again").
 - **Empty branch:** a story choice that leads to a placeholder story with no content yet, or to a deleted place.
 - **Quest with no Complete**, or a Complete that needs a stat nothing raises.
+- **Turn-in NPC out of reach:** a quest whose Complete needs an NPC from the location (`InputResource`, `whichInv` Location)
+  is finished from that NPC's popup. If the NPC stands in no place, or only in one the player cannot get to while the quest
+  is active, the quest cannot be finished. Check every level of the quest: each has its own Complete. An NPC required from
+  the player's inventory can never be met.
 
 Quantities matter only roughly. "Needs 500 gold, but the only source pays 1 gold per 30 minutes" is a pacing finding,
 not a blocker.

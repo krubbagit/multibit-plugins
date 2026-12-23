@@ -76,7 +76,7 @@ Greyed tiles are types that can't go in a scene.
      credit.
 3. Some types ask extra questions:
    - a Recipe asks for **Ingredients** and **What it crafts**;
-   - a Quest asks what **the player needs** and its **Rewards**;
+   - a Quest asks who to **Turn in to**, what **the player needs** and its **Rewards**;
    - a Structure has **This structure can make things**;
    - a Menu button asks **Which menu it opens**.
 4. Click **Create**, then drag the new tile from the palette onto the scene.
@@ -124,6 +124,10 @@ Open it with **✎** on a palette tile, or **✎ Edit** on a selected item.
   - **Hide this action from players (draft)**
 
   Then press that action's **Save**.
+- **Who a quest is turned in to:** open the quest (**✎**), pick the level, expand its complete action and set **Turn in
+  to**: **Anyone (from the Journal)** or one of the game's NPCs. Save the action; do the same on each level. A note under it
+  warns when that NPC is not in any place yet. With an NPC chosen, the Journal shows "Return to …" and the player finishes
+  the quest by tapping the NPC.
 - **Stats & capabilities**, then **Add a stat or capability…** Only unique items have stats.
 - **Buffs & modifiers**, then **Add buffs, modifiers**. The builder shows how the buff **Reads back:** as a sentence.
 - **Done** closes the window. **Advanced…** opens the full admin editor.
