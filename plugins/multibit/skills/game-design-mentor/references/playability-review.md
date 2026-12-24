@@ -46,6 +46,12 @@ Watch for these common blockers:
 - **Auto-continue loop:** stories that all auto-continue into each other in a ring (`get_story_graph` lists it as
   `auto-continue loop`). The player can never stop it; make one link a Choose One choice ("Watch again").
 - **Empty branch:** a story choice that leads to a placeholder story with no content yet, or to a deleted place.
+- **Automatic action that never starts:** a Produce with Auto Exec but without Auto Award, or in a real-time game with 0
+  seconds, waits for a click. In a turn-based game 0 turns is right for a rule (once every End Turn) and wrong for production.
+- **Rule on the wrong timing:** a per-turn penalty written with 1 turn checks its condition a turn before it pays, so it still
+  hits a player who fixed the problem. It should have 0 turns.
+- **Every condition of an automatic action** must be reachable like any other: when one is not met it does nothing and says
+  nothing.
 - **Quest with no Complete**, or a Complete that needs a stat nothing raises.
 - **Turn-in NPC out of reach:** a quest whose Complete needs an NPC from the location (`InputResource`, `whichInv` Location)
   is finished from that NPC's popup. If the NPC stands in no place, or only in one the player cannot get to while the quest

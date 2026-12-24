@@ -11,7 +11,10 @@ location), changed by **actions** (workflows) with rules (specs).
 - The world is a set of **locations**: point-and-click scenes with a background and placed items. The player moves
   between them with travel buttons.
 - Time is **real-time** (actions take seconds and factories loop, with up to 24 h of catch-up when the player returns)
-  or **turn-based** (actions take turns). The choice is per game.
+  or **turn-based** (actions take turns, and time moves only when the player clicks End Turn). The choice is per game:
+  `update_game_details` with `gameMode` `realTime` or `turnBased`, or ask Game Chat. Decide early, durations are not converted.
+- **Automatic actions** start, repeat and restart by themselves, with no click, wherever the player is. The player cannot
+  stop one; an on/off switch is a requirement (a token, a policy card).
 - **Stories** are images, text, voice-over, music and particle effects, played as one of three types: an **Overlay**
   (dialogue and characters over the live game), a **Cut scene** (takes over the screen: intros, endings) or a **Scene
   effect** (weather, ambience and sound inside the scene). Pictures and text boxes can slide, fade, zoom or shake; a white
@@ -26,7 +29,10 @@ location), changed by **actions** (workflows) with rules (specs).
 
 | The user wants… | MultiBit pieces |
 |---|---|
-| Things that produce over time, upgrades, "number goes up" | Factory + looping Produce; Research gates the tiers; buffs on research and achievements (`concept.idle-clicker-patterns`) |
+| A management or strategy game played in rounds | Turn-based mode: End Turn runs all buildings, energy refills, a turn counter shows on the HUD (`concept.turn-based-time`) |
+| Something that happens every turn: a tax, upkeep, a penalty while a stat is too high | One permanent building with one automatic Produce of **0 turns** per rule; it runs once per End Turn, only if its conditions are met (`concept.turn-based-time`, recipe) |
+| Several actions on one building | Different actions run side by side; an action slot on them allows only one at a time (`concept.action-slots`) |
+| Things that produce over time, upgrades, "number goes up" | Factory + automatic Produce; Research gates the tiers; buffs on research and achievements (`concept.idle-clicker-patterns`) |
 | Gathering and crafting | Harvestable nodes (Harvest) → Materials → Recipe (Craft) |
 | Buying and selling, a shop | Currency + Buy/Sell; shop stock on a location |
 | Exploring places | Locations + Navigation (travel buttons); locks via required items on the travel |
