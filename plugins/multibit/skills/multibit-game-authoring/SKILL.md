@@ -291,6 +291,12 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
 
 - `get_art_style` first. Do not save an art style just to get past the placeholder style; only
   `draft_art_style` / `save_art_style` when the user asks for a style.
+- **Cut scenes can have their own art style** (optional): `save_art_style` with `appliesTo: "cutscenes"`, for a game whose scenes need
+  another look, such as a top-down or isometric world with painted cut scenes. Suggest it there; not for a narrative game whose
+  scenes and stories share one look. Pass `forStory` to `generate_image` and `revise_image` for **every** story picture: the server
+  picks the style from the story's type (Cut scene only; Overlay and Scene effect keep the game's style). Set the type before
+  making the pictures. A portrait made for an Overlay, or before the cut scene style was saved, is in the other style: do not
+  reuse it in a cut scene, even when its `made for:` scene matches. Make a cut scene's background first (`imageType: "full"`, `forStory`) and place it, then its portraits.
 - `generate_image` (or `revise_image` from an existing URL) makes a **candidate**; nothing changes until
   `apply_image` with **both** `imageUrl` and `mediaUploadId`. An image the user gives as a web link: `apply_image` with
   the URL alone downloads it into the game's library first and sets it; `import_media` keeps it for later.
