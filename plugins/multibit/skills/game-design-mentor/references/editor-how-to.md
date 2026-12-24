@@ -202,6 +202,8 @@ There is no separate "new location" button. A new Place is made by adding an **E
   then **Apply**, **Keep** (for a story) or **Discard**; **Pick from library** applies a clip the game already has.
 - **"Using placeholder art…" banner:** **Set art style** opens the art style page in the admin area. Set a style
   before generating backgrounds so the art matches.
+- **Another look for cut scenes** (for example painted close-ups in a top-down game): the **Style** page's optional **Cut scene art
+  style**. Empty means cut scenes use the game's art style. Overlay and Scene effect stories always use the game's.
 
 ## Stories
 
