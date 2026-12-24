@@ -319,12 +319,18 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
   location's background, **with `imageType: "transparent"`** and no `targetType: "resourceIcon"`: a scene reference is
   refused for icon framing ("A scene reference applies only to imageType transparent"). The result is still applied with
   `apply_image` targetType `resourceIcon`. Pass the same `sceneLocation` (and `imageType: "transparent"`) to `revise_image`, or
-  each revision drifts from the scene's colours. Leave `sceneLocation` out for portable items and HUD icons.
+  each revision drifts from the scene's colours. Leave `sceneLocation` out for portable items and HUD icons. A building
+  on a tile grid is the exception: `gridTile`, see below.
 - In a background prompt, leave out anything the player finds, takes or moves. Make each a separate item. If one was painted in,
   remove it with `revise_image` before placing.
 - Get scene and story backgrounds approved **before** placing items or writing stories: a revised background shifts slightly, so
   placed items drift, and stories keep the old picture. `apply_image` on a Location's `resourceFull` lists the stories that still
   use the old one; ask Game Chat to change their picture (`setStoryPicture`, see Story pictures and audio edits).
+- **A building on a tile grid** (the Location has `meta.tileGrid`): `generate_image` with `imageType: "gridTile"`, which paints it on an exact base
+  that fits one tile. Describe only the building; no `sceneLocation` and no `characterCards` (refused). If the result says "Tile check: ...", the base
+  is off: generate again. Pass `gridTile` again to `revise_image` and `regenerate_component_image`, or the picture loses its base; a picture not
+  made as `gridTile` needs `mode: "fresh"`. For upgrade levels, revise the level-1 picture. Apply to `resourceIcon`. `isometric` does not line up with a
+  grid. If `gridTile` is refused, the agent is older: say so, do not substitute `isometric`.
 - Characters: a Character design card can hold a **reference image**. Before generating a character, `list_character_images`
   and reuse a kept image that fits (match on its desc and prompt). The reference is marked "identity only":
   **never place it in a story** (Game Chat refuses it).
@@ -432,12 +438,23 @@ Voice-overs:
 
 - `preview_location` gives a link to a location; `includeImage: true` renders it with coordinates, and
   `pins` checks candidate spots before you propose a placement.
-- Give `scale` with x and y when placing. Scale 1 is 150 px wide, whatever the picture's own size. Small props and exits often need
+- Give `scale` with x and y when placing. Scale 1 is one tile size wide (150 px unless the Location sets `tileSize`), whatever the picture's own size. Small props and exits often need
   0.3 to 0.5, characters 0.9 to 1. Then check `preview_location`.
 - `rotation` (degrees clockwise, -180 to 180) turns a placed item's art and click area; 90 makes a right-pointing arrow point
   down. Give it with the placement; `preview_location` draws it and its layout text shows `rot 90`.
 - `flipX: true` mirrors a placed item's art left to right before rotation, so it faces the other way at any angle;
   `flipX: false` clears the mirror. `preview_location` draws it and its layout text shows `flip`.
+- **Tile grid (isometric city builder, building on tiles):** ask Game Chat in plain words, with numbers: "Give <Location> a tile grid of 10 columns and
+  10 rows, tile size 128, back corner at 768,192, and block column 0 rows 3 to 5". The corner is the grid's top point. Rough fit: the grid is
+  (columns + rows) x tile size / 2 wide and half that high. Tile size also sizes every item in that Location. `blocked` is replaced whole, so when
+  you change it, name every blocked tile.
+  - Then `preview_location` with `includeImage: true`: it draws the numbered tiles over the background and lists taken and blocked ones.
+  - To place something: "put the Town Hall on column 4, row 4 of the grid". The proposal must use the tile's exact centre; a warning names the nearest
+    free tile when it does not.
+  - Buildings: a unique Structure at scale 1 with a Build workflow, a `gridTile` picture (section 4), and a Destroy workflow to demolish.
+  - Set the grid before placing: changing it later moves no item, in the config or in saved games.
+  - Limits to tell the user early: one tile per building, 2:1 only, no joining roads, no neighbour effects. Details: `search_config_docs` "tile grid".
+  - The picture shown while something is being built is set by the user on the admin's Edit User Interface page; Game Chat cannot set it.
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
 - Game Chat can add or delete any HUD button and switch menu tabs on or off. There is no automatic Menu button: it is a
   `Menu` element like any other (the game menu is also inside the Player menu).

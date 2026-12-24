@@ -37,6 +37,10 @@ idea applies to any genre: **the player must be able to reach and use everything
 5. A goal and an ending: a Quest or an Achievement on a count (there is no built-in turn limit or game over).
 6. Then widen: policies as on/off tokens, research, events told as stories.
 
+**An isometric city builder** is this ladder on a tile grid. Before rung 1: one Location with an approved background, a small tile grid
+(8x8 is plenty) with the water and roads blocked, and one building with a `gridTile` picture that the player builds by tapping a tile. Check early that
+one-tile buildings without neighbour bonuses are enough for the idea (`engine-fit.md`).
+
 ## RPG / combat
 
 1. The player character with Health, plus one weak enemy reachable from the start.

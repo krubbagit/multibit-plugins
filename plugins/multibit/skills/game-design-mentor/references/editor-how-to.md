@@ -99,6 +99,22 @@ Some items can't be moved:
 - An item laid out by a placement zone: drag it out of the zone, or edit the zone.
 - An item inherited from another scope.
 
+In a place with a tile grid, dropped and moved items snap to a tile. Hold **Alt** to place one freely.
+
+## Tile grid (isometric city builder)
+
+Players then tap a Build card and a tile to build there. Settle the grid before placing buildings: moving it later moves no items.
+
+1. In the palette click **Tile Grid** (beside **＋ Placement Zone**; a click, not a drag).
+2. Tick **Use a tile grid in this place**. Set **Columns**, **Rows** (1 to 40) and **Tile size (pixels wide)**; a tile is half as high as it
+   is wide. Changing the tile size resizes every item in the place. **Save**.
+3. Drag the grid until it fits the background.
+4. **Block tiles**, then tap the tiles nobody can build on (water, roads). Tap again to free one. **Done** when finished.
+5. **Settings** opens the dialog again. It also names buildable components that are not unique: those stack up on one tile.
+
+**A picture for things under construction** (one for the whole game): the admin's **Edit User Interface** page, **Construction Picture**, then **Save
+Construction Picture**. A building's own sound plays once when a timed build of it finishes.
+
 ## Edit a component (property window)
 
 Open it with **✎** on a palette tile, or **✎ Edit** on a selected item.
@@ -161,7 +177,8 @@ There is no separate "new location" button. A new Place is made by adding an **E
   - **x{n}** sets a count.
   - **✕** removes the item from the shop.
 - **Let players sell an item:** property window, then **Add action**, then **Let players sell this**.
-- **Buildable:** drag a Structure or Container onto **Build Menu**, then set what it costs.
+- **Buildable:** drag a Structure or Container onto **Build Menu**, then set what it costs. If the player cancels a timed build, the
+  half-built item disappears and the cost is not refunded.
 - **What the player starts with:** drag components onto **Starting Backpack**.
 
 ## Automatic actions and game mode
