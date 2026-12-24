@@ -179,6 +179,8 @@ There is no separate "new location" button. A new Place is made by adding an **E
 3. Click an item on the screen to change it:
    - what it **Counts** (the player or this place)
    - **Shows** an icon or a label
+   - **At zero:** a counter is hidden in play while there is none to count. **Show 0** keeps it on screen, which suits money the
+     player should know about from the start. Or ask Game Chat to "keep the Gold counter visible at 0"
    - **Bars** (progress bars, for example Health)
    - **Size**
    - **Image**
