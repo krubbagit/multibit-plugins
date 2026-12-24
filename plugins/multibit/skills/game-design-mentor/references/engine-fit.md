@@ -23,6 +23,8 @@ location), changed by **actions** (workflows) with rules (specs).
   stage with no click, so a long cut scene or motion comic can be a series of short, easy-to-edit stories. A story beat can offer
   **choices**: one leads to another story (branching dialogue), one travels to a place, one gives an item. The
   **story map** in the editor shows how a game's stories branch and where they happen.
+- A location can have a **tile grid**: isometric tiles (2:1 diamonds). The player taps a Build card, then a free tile, and the building
+  stands there. The designer blocks tiles such as water.
 - A **HUD** shows counters, progress bars and buttons. The design is up to the game.
 
 ## Good fits
@@ -30,6 +32,7 @@ location), changed by **actions** (workflows) with rules (specs).
 | The user wants… | MultiBit pieces |
 |---|---|
 | A management or strategy game played in rounds | Turn-based mode: End Turn runs all buildings, energy refills, a turn counter shows on the HUD (`concept.turn-based-time`) |
+| An isometric city builder: placing buildings on a map of tiles | A Location with a **tile grid**; buildings are Structures with a Build cost, one tile each; `gridTile` pictures that fit a tile; often turn-based (`world.concept.tile-grid`, recipe) |
 | Something that happens every turn: a tax, upkeep, a penalty while a stat is too high | One permanent building with one automatic Produce of **0 turns** per rule; it runs once per End Turn, only if its conditions are met (`concept.turn-based-time`, recipe) |
 | Several actions on one building | Different actions run side by side; an action slot on them allows only one at a time (`concept.action-slots`) |
 | Things that produce over time, upgrades, "number goes up" | Factory + automatic Produce; Research gates the tiers; buffs on research and achievements (`concept.idle-clicker-patterns`) |
@@ -54,6 +57,7 @@ location), changed by **actions** (workflows) with rules (specs).
 |---|---|---|
 | Real-time action, platforming, shooting, physics, reflex play | no movement or physics simulation; play is clicks on items | Turn-based combat with gear and skills; timed actions and cooldowns create tension |
 | Free movement around a map | scenes are fixed point-and-click places | Many small locations linked by travel; a world map of nodes |
+| Buildings larger than one tile, roads that join up, bonuses from neighbouring buildings, zoning | on a tile grid every building takes one tile and knows nothing about its neighbours; the angle is always 2:1 isometric | One-tile buildings with tall pictures; roads painted into the background with those tiles blocked; bonuses by how many of a building the place has |
 | Multiplayer, trading between players, leaderboards | single-player games | A rival or market simulated with NPC shops; personal goals and achievements |
 | Huge numbers (idle games past billions) | quantities stop at about 2.1 billion | Tier conversions (1,000 Watts → 1 Megawatt); prestige by research tiers |
 | A dialogue choice that appears only when the player has an item or stat | every choice on a beat is always shown; a choice has no requirement of its own | Gate which story plays (a Play Story on an NPC or place can require items or stats), or award a marker from an earlier choice and branch on it later |
