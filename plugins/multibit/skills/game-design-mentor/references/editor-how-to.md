@@ -164,6 +164,14 @@ There is no separate "new location" button. A new Place is made by adding an **E
 - **Buildable:** drag a Structure or Container onto **Build Menu**, then set what it costs.
 - **What the player starts with:** drag components onto **Starting Backpack**.
 
+## Automatic actions and game mode
+
+- **Make a Structure work by itself:** property window, open its action, **Settings**, tick **Runs by itself whenever it can**
+  and **Pay out the rewards by itself when it finishes**, set how long it takes, **Save**. Players get no button for it. In a
+  turn-based game 0 turns means once every End Turn.
+- **Real-time or turn-based:** the game's settings page in the admin, **Game mode**, then save. You can also set it for them with
+  `update_game_details`. Durations are not converted.
+
 ## HUD (buttons and counters on the screen edges)
 
 1. Click **HUD** in the top bar.
@@ -187,8 +195,10 @@ There is no separate "new location" button. A new Place is made by adding an **E
   2. Choose a **Kind** (Sound effect or Music) and a **Length**, then **Save sound settings**.
   3. Click **Generate sound**, which costs AI credit and shows the estimate first.
   4. Click **Apply**.
-- **Or ask the Build Assistant** ("a rainy ambience for this place", "a creak when you open the door"): it answers with a
-  **sound widget** for that place or action: edit the description, kind, loop and length, **Save**, **Generate** (AI credit),
+- **A component's own sound** plays once when the player taps it and its details open. Select the component; its **Sound** section
+  is below its actions (description and length only: it is always a sound effect).
+- **Or ask the Build Assistant** ("a rainy ambience for this place", "a clink when you tap the coins", "a creak when you open the
+  door"): it answers with a **sound widget** for that place, component or action: edit the description, length and (for a place) kind and loop, **Save**, **Generate** (AI credit),
   then **Apply**, **Keep** (for a story) or **Discard**; **Pick from library** applies a clip the game already has.
 - **"Using placeholder art…" banner:** **Set art style** opens the art style page in the admin area. Set a style
   before generating backgrounds so the art matches.

@@ -128,6 +128,18 @@ Rules that save a round trip:
   plus its action as two beats.
 - "Only at this place": ask for a requirement of 1 of something that exists only there and cannot be picked up (an exit
   works), from the Location inventory, not consumed. Other places do not meet it; an unmet Play story button is hidden.
+- **Game mode:** `update_game_details` with `gameMode` `realTime` or `turnBased`, or ask Game Chat. Set it before you build:
+  durations are not converted, and the reply names what a change affects.
+- **Something that runs by itself** (a factory, income): ask for a Produce with autoExec and autoAward and a duration (seconds, or 1 or
+  more turns). It starts without a tap, repeats, and starts again when missing inputs return; the player cannot stop it.
+  Only Produce can do this.
+- **A rule every turn** (turn-based: tax, upkeep, "unemployment above 10 costs 2 approval"): ask for one permanent building placed
+  from the start, with one Produce per rule, autoExec, autoAward, **durationTurns 0**, the conditions as requirements (`ReqCharAttr`
+  for a player stat; "holds none of X" as an input of quantity 0 with `<=`, kept, from the Player) and the change as
+  `ModCharAttr`. It runs once per End Turn. An on/off switch is one more kept requirement, a token. Not 1 turn (it pays a turn
+  late), and no action slot (refused on automatic actions). Details: `search_config_docs` "rule that runs every turn".
+- **One action at a time on a building:** different actions on one item run side by side; ask for an action slot of the building's own
+  on each of them.
 - "Turn the quest in to someone": ask Game Chat "turn <quest> in to <NPC>, on every stage". It adds the NPC as a kept
   requirement read from the Location on each quest level's Complete; the player then finishes the quest from the NPC's popup
   and the Journal says "Return to <NPC>". It must be an NPC (not an Interactable) placed where the player can reach it, and
@@ -376,7 +388,9 @@ Voice-overs:
   replaced. Tags go in the `generate_voice_over` text only, never in a story's beat text. On the OpenAI fallback the server removes them and
   says which; a line of tags alone is refused. `direction` is skipped when the line already starts with a tag. The library shows
   the clean words; `list_voice_overs` shows the tagged `voice text` when you need to remake a clip.
-- Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. Write the
+- Sound effects and music: a level or a workflow gets its sound from the **sound description** authored on it. A Location's level
+  sound is the scene's background (music or a loop); any other component's level sound is a short effect that plays once when the
+  player taps it and its details open; an action's sound plays when the action runs. Write the
   description through Game Chat (`send_game_message` "set the sound description of X to '…'": free; it comes back as a
   proposal, and Game Chat never generates). A general sound request ("a creak when you open the door") comes back as a **sound
   redirect** instead of a proposal: the resolved target (level id or workflow guid), the stored and suggested descriptions, and
@@ -393,7 +407,7 @@ Voice-overs:
   `query_game_config` mode `detail` lists each workflow's guid and its sound (`set`, `description only`, `none`).
   One clip on many workflows (every rock's Mine and Rescan): one Game Chat message with the media id ("set the sound of
   Mine and Rescan on every rock to media 225855") gives one proposal to approve; Game Chat stores the clip's URL. For a story, `keep_sound` with the `mediaUploadId` keeps the draft in the media library without setting it on a target (only a draft of this game: another game's clip or one with no game, such as an organization sample, reads "Sound clip not found."); then ask Game Chat to add it (`addStoryAudio`). Music goes on
-  levels only. The game's **sound style** (`get_sound_style`; up to 500 characters: instruments, era, mood, what to avoid) is
+  a Location's level only: on any other component it never plays. The game's **sound style** (`get_sound_style`; up to 500 characters: instruments, era, mood, what to avoid) is
   added to every generation. Save it with `save_sound_style` only when the user asks or approves the wording (empty clears
   it); the user can also edit it in the app on the game's Style page. Refusals ("Add a sound description first.", "Choose Sound effect or Music for this level first.", the AI
   allowance) come from the server: relay them as written and do not work around them.

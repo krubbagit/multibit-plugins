@@ -12,7 +12,8 @@ idea applies to any genre: **the player must be able to reach and use everything
 ## Idle / incremental
 
 1. One clickable producer, for example "Tap the well: +1 Water", with a HUD counter.
-2. Something to spend it on: a Factory built with Water that produces on its own (Produce, auto loop).
+2. Something to spend it on: a Factory built with Water that produces on its own (an automatic Produce: it starts as soon as
+   it is built).
 3. A second resource and a converter (Water + Herbs → Tea). This adds the first decision.
 4. One upgrade tier, gated by a Research the player buys.
 5. A goal meter on the HUD and a win Quest with an ending story.
@@ -26,6 +27,15 @@ idea applies to any genre: **the player must be able to reach and use everything
 4. Buy a better tool, or a Factory that automates step 1.
 5. A second product line with a shared input. This creates tension over the scarce input.
 6. Then widen: new locations with new materials, research, contracts as Quests.
+
+## Turn-based management
+
+1. Turn-based mode, one Factory that produces on its own every turn (automatic Produce, 1 turn), and the End Turn button.
+2. One stat that matters (Approval, Unemployment) on the HUD, and one action that spends the Factory's product to improve it.
+3. One rule that runs every turn (an automatic Produce with 0 turns, `engine-fit.md`): now ending the turn is a decision.
+4. A second Factory that competes for the same input, or raises the stat the rule watches.
+5. A goal and an ending: a Quest or an Achievement on a count (there is no built-in turn limit or game over).
+6. Then widen: policies as on/off tokens, research, events told as stories.
 
 ## RPG / combat
 
