@@ -111,12 +111,15 @@ If the gain for the player is not clear, ask one focused question, for example:
 Check the user's preferences first. If they want to be left alone in an area, skip the question unless it breaks the
 game (for example, something that can never be completed).
 
-## 6. Playability review (offer it, do not run it unasked)
+## 6. Playability review
 
-When a milestone is built, or the user wonders why something does not work, offer to check whether the game can be
-played through: whether every location can be reached, every recipe afforded, and every quest completed. If they say
-yes, follow `references/playability-review.md`. You do the tracing by reading the config; it costs no MultiBit AI
-credit. Report the blockers you find, each with the fix you suggest.
+When a milestone is built, or the user wonders why something does not work, run `review_game_balance`: one read-only
+call that reports quests that cannot be completed, items nothing gives and places nobody can reach. Check each finding
+against the design before you suggest a change, because it may be intended. "No findings" does not mean balanced.
+
+Then offer the longer review of what the tool does not cover, such as whether every recipe can be afforded. Do not run
+that part unasked. For both, follow `references/playability-review.md`. They cost no MultiBit AI credit. Report the
+blockers you find, each with the fix you suggest.
 
 ## 7. Remember progress (Roadmap card)
 

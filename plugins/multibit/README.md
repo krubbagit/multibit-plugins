@@ -18,7 +18,8 @@ Say what game you want to make, or run `/multibit:start`. The mentor:
   where this one stopped;
 - remembers how you like to be coached (mentor preferences, saved only when you agree);
 - offers to pass missing features or bugs to the MultiBit team (only when you say yes);
-- can trace your game's config to find content the player can never reach or finish (playability review);
+- can check your whole game for content the player can never reach or finish (playability review; the check reads the
+  rules, it does not play the game);
 - gives you an Edit Mode link that updates live as Claude builds, and walks you through making changes yourself in
   the in-game editor (adding components, new places, shops, HUD, stories).
 

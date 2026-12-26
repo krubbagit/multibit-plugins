@@ -178,7 +178,7 @@ There is no separate "new location" button. A new Place is made by adding an **E
   - **✕** removes the item from the shop.
 - **Let players sell an item:** property window, then **Add action**, then **Let players sell this**.
 - **Buildable:** drag a Structure or Container onto **Build Menu**, then set what it costs. If the player cancels a timed build, the
-  half-built item disappears and the cost is not refunded.
+  half-built item disappears and the cost is lost, except what **Back if canceled** (a percent on each used-up cost) returns.
 - **What the player starts with:** drag components onto **Starting Backpack**.
 
 ## Automatic actions and game mode

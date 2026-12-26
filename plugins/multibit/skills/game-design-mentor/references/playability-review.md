@@ -1,12 +1,33 @@
 # Playability review
 
-The goal is to find content the player can never reach, afford or finish, by reading the config and tracing it. You
-do the reasoning yourself. The read tools cost no MultiBit AI credit, but a large game takes many calls, so scope the
-review to what the user asked about: "the market town", "milestone 2", or "the whole game" for small games.
+The goal is to find content the player can never reach, afford or finish. Start with `review_game_balance`, which checks
+the whole game in one call. Then trace by hand only what it does not cover. None of this costs MultiBit AI credit.
 
-Run it only after the user says yes. Report what you checked as well as what you found.
+Run the tool on your own after a build phase. Ask before you do the longer trace by hand: a large game takes many
+calls, so scope it to what the user asked about ("the market town", "milestone 2"). Report what you checked as well as
+what you found.
 
-## 1. Gather (exact tools, not samples)
+## 0. Run the tool first
+
+Call `review_game_balance` with the `gameConfigId`. Read the report like this:
+
+- **Each finding is a fact of the config, and it may be intended.** A secret place, a quest that is only a note, or a
+  stat the player can lose for good may be the design. Compare it with the design cards or ask, before you change anything.
+- **A Blocker concerns that one quest,** not the whole game.
+- **"No findings" does not mean the game is balanced.** The tool reads the rules, it does not play, and it assumes the
+  best case. Whether something is fun, fair or affordable in time is still yours to judge.
+- **`NOT CHECKED` and `NOT MODELLED` are your list for the trace by hand.** Prices and the order in which things are
+  used up are always on it; fights, cooldowns, waiting times, action slots and odds when the game uses them.
+- **To doubt or understand a finding,** call the tool again with `target` set to the component: it lists everything that
+  gives it, reads it or changes its stats, and whether each one runs. `check` narrows the report to one check.
+- **Places:** travel is authored with nav components. A place no nav component or travel action leads to is reported,
+  unless the HUD has a Travel button or the player can get to a "Menu: Travel" item, because then the map leads there.
+
+The tool does not look at how stories branch (use `get_story_graph`), or at the timing of automatic actions (section 2).
+
+If the tool is not in your tool list, the agent is older. Then do the whole review by hand with sections 1 and 2.
+
+## 1. Gather for the trace by hand (exact tools, not samples)
 
 | Need | Call |
 |---|---|
@@ -22,7 +43,10 @@ Run it only after the user says yes. Report what you checked as well as what you
 | How stories branch (choices, auto-continue links, dead ends, orphans, empty placeholders, auto-continue loops) | `get_story_graph` |
 | Engine rules you are unsure of | `search_config_docs` |
 
-## 2. Trace
+## 2. Trace by hand
+
+After the tool, trace only what it named as not checked or not modelled, and what the user asked about. Without the tool,
+trace everything.
 
 Begin with the player's start inventory and the start location. Build up the set of things the player can **obtain**:
 
@@ -33,7 +57,8 @@ Begin with the player's start inventory and the start location. Build up the set
    - For each travel they can take (its required items are obtainable), add the destination location and its contents.
 3. Whatever is still unobtainable at the end is a finding.
 
-Watch for these common blockers:
+Watch for these common problems. The tool finds a missing source, a circular lock, a wrong inventory, a draft source, a
+quest that cannot complete and a stat nothing raises; the others are yours to check:
 
 - **Missing source:** an input that nothing produces, sells or starts with.
 - **Circular lock:** the key to a door lies behind that same door; a quest needs its own reward.
@@ -70,5 +95,6 @@ Keep it short. List the blockers first, then pacing concerns, then what you chec
 > **Pacing:** the Tea House costs 400 coins; the only income is 2 coins a sale. That's about 200 sales.
 > **Checked:** all 4 locations are reachable; all 6 recipes are affordable.
 
-Offer to fix the blockers through Game Chat, one proposal at a time. If the review found nothing, say what you
-covered. A trace is reasoning, not a playtest, so suggest a quick play-through for anything that depends on timing.
+Leave out findings the user confirmed as intended. Offer to fix the blockers through Game Chat, one proposal at a time,
+then run the tool again. If the review found nothing, say what you covered, not that the game is balanced. Neither the
+tool nor a trace is a playtest, so suggest a quick play-through for anything that depends on timing.

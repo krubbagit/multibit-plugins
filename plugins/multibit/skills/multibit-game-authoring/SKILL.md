@@ -69,6 +69,7 @@ Use this when `list_games` returns no games, or when the user asks for a new gam
 | How does the engine work / authoring rules (works without a game) | `search_config_docs` |
 | A story, exactly | `get_story`; all stories: `list_stories` |
 | How a game's stories link (branching dialogs: which choice leads where, auto-continue links, dead ends, orphans, placeholders, auto-continue loops) | `get_story_graph` (whole game, or `root` + `depth` for one neighbourhood) |
+| Can everything be reached and finished? Which quests are stuck, what is never given, what gives or reads one component? | `review_game_balance` (whole game, or `target` for one component; section 6b) |
 | Particle presets and what each knob does (add and edit particle layers through Game Chat proposals) | `list_particle_presets`, `describe_particle_effect` |
 | See a story's frames (particles, before or after applying a proposal): 2-3 links at chosen times; after any particle change, open each link and compare the frame with the user's words; at most 3 tweak rounds | `preview_story` |
 | A Game Chat proposal again (status, validation, plan, diff), e.g. after a lost reply; read-only | `get_proposal` |
@@ -461,6 +462,28 @@ Voice-overs:
 - `preview_hud` before and after any HUD change (made through `send_game_message`).
 - Game Chat can add or delete any HUD button and switch menu tabs on or off. There is no automatic Menu button: it is a
   `Menu` element like any other (the game menu is also inside the Player menu).
+
+## 6b. Review the game after each build phase
+
+`review_game_balance` reads the whole game and reports content the player cannot reach, finish or keep winnable: quests that can never
+complete, items nothing gives, sources that are still drafts, workflows that never run, a Buy without stock, items asked for on the wrong
+side (bag or place), requirements no value can meet, stats that can be lost for good, places no trip leads to. It changes nothing and
+costs no AI credits. Run it **after each build phase and before you call a game playable**.
+
+- **A finding may be intended.** It is a fact of the config, not a verdict on the design. Check it against what the user wants (the design
+  cards, or ask) before you change anything. Each finding cites its rows, so you can look with `get_component_config`.
+- **A Blocker concerns that one quest, not the whole game.** Never report it as "the game cannot be won".
+- **"No findings" does not mean the game is balanced.** The tool reads the rules, it does not play. It does not judge prices, odds or
+  pacing. Say what was checked, and still ask for a playtest.
+- **Check by hand** what the lines `NOT CHECKED` (a part of the game could not be read; the reason is given) and `NOT MODELLED` (things
+  this game uses that no check covers) name.
+- **Narrow it:** `check` shows one check, for example `never_awarded`. `target` (a name or `#id`) shows the findings on one component and
+  a trace of everything that gives it, reads it or changes its stats, each marked runs, draft or blocked. Use it to test a finding, or
+  before you remove something. `maxChars` raises the size limit when the report says `LEFT OUT for size`.
+- **Travel is authored with nav components** (type Navigation). A place that no nav component or travel action leads to is reported,
+  unless the player can open the map: the HUD has a Travel button, or the player can get to a "Menu: Travel" item. Fix it with a nav component
+  that leads there, or with a map button if the player should travel by map.
+- If the tool is not in your tool list, the agent is older: trace by hand (`game-design-mentor`, `references/playability-review.md`).
 
 ## 7. Let the user see it
 
