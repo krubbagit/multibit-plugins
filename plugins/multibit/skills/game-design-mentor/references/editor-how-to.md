@@ -113,7 +113,7 @@ Players then tap a Build card and a tile to build there. Settle the grid before 
 5. **Settings** opens the dialog again. It also names buildable components that are not unique: those stack up on one tile.
 
 **A picture for things under construction** (one for the whole game): the admin's **Edit User Interface** page, **Construction Picture**, then **Save
-Construction Picture**. A building's own sound plays once when a timed build of it finishes.
+Construction Picture**. Or ask Game Chat to set it; through the MCP tools it is `apply_image` with `targetType` `constructionImage`. A building's own sound plays once when a timed build of it finishes.
 
 ## Edit a component (property window)
 

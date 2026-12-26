@@ -355,6 +355,9 @@ When you ask Game Chat to write a story, name the type (the proposer's field is 
 - Art is per level: pass `level` to give an upgrade tier its own picture.
 - **Game cover** (`targetType` `gameConfigImage`, no `targetId`): when locations have backgrounds and the game has no cover,
   suggest setting one (reuse a background or generate one). Leave an existing cover alone unless asked.
+- **Construction picture** (`targetType` `constructionImage`, no `targetId`): one picture for the whole game, shown in the scene in place of
+  any component while a timed Build of it runs. Optional. `generate_image` with that `targetType` gives a cut-out; pass `imageType` `gridTile`
+  when buildings stand on a tile grid. To remove it, ask Game Chat to remove the construction picture.
 - Reuse before generating: `list_media_library` (filter with `type` and `query`), `show_image`, `get_component_image`.
 
 ## 5. Voice-overs and sound
