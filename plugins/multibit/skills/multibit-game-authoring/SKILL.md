@@ -467,17 +467,30 @@ Voice-overs:
 
 `review_game_balance` reads the whole game and reports content the player cannot reach, finish or keep winnable: quests that can never
 complete, items nothing gives, sources that are still drafts, workflows that never run, a Buy without stock, items asked for on the wrong
-side (bag or place), requirements no value can meet, stats that can be lost for good, places no trip leads to. It changes nothing and
+side (bag or place), requirements no value can meet or that ask for more copies than the game holds, stats that can be lost for good,
+places no trip leads to. It also adds notes on items nothing uses (`produced_never_read`), a goal whose text mentions a turn
+(`deadline_in_text`) and an automatic cost that comes with an item no
+action takes away (`recurring_cost`; something else may still end the cost). It changes nothing and
 costs no AI credits. Run it **after each build phase and before you call a game playable**.
 
 - **A finding may be intended.** It is a fact of the config, not a verdict on the design. Check it against what the user wants (the design
   cards, or ask) before you change anything. Each finding cites its rows, so you can look with `get_component_config`.
 - **A Blocker concerns that one quest, not the whole game.** Never report it as "the game cannot be won".
-- **"No findings" does not mean the game is balanced.** The tool reads the rules, it does not play. It does not judge prices, odds or
+- **"No findings" does not mean the game is balanced.** The tool reads the rules, it does not play. It does not judge prices or
   pacing. Say what was checked, and still ask for a playtest.
+- **`ESTIMATES (models, not facts)`** (`tries_for_item`): how many runs of one workflow give a random item that another workflow asks
+  for, with a 50, 90 and 99 percent chance. Pass on its assumptions and never call it a finding. It does not say how many turns or
+  minutes that takes. No estimate for a workflow does not mean its odds are fine.
+- **`PLAY DATA` and `Saves:` lines** are counts from real saves, not causes. They say where to look, never why. Read the lines under
+  the heading first: the saves may be older than the latest change of the game. A plain number counts saves; a range such as
+  "1-4 players" counts players. Never say players "gave up" or that a count confirms a finding. With fewer than 10 players from
+  outside the team nothing is shown, and that says nothing about the game.
+- **The tool does not answer these, so never claim them from it:** the earliest turn the game can be won, whether an option or
+  purchase is mandatory, and whether a deadline is enforced by nothing (a game can build its own clock). These need a playtest or a
+  simulation. Say so.
 - **Check by hand** what the lines `NOT CHECKED` (a part of the game could not be read; the reason is given) and `NOT MODELLED` (things
-  this game uses that no check covers) name.
-- **Narrow it:** `check` shows one check, for example `never_awarded`. `target` (a name or `#id`) shows the findings on one component and
+  this game uses that no check covers) name. `NOT ESTIMATED` names estimates that could not be made, and why.
+- **Narrow it:** `check` shows one check, for example `never_awarded` (`check: tries_for_item` shows the estimates alone). `target` (a name or `#id`) shows the findings on one component and
   a trace of everything that gives it, reads it or changes its stats, each marked runs, draft or blocked. Use it to test a finding, or
   before you remove something. `maxChars` raises the size limit when the report says `LEFT OUT for size`.
 - **Travel is authored with nav components** (type Navigation). A place that no nav component or travel action leads to is reported,
@@ -498,6 +511,73 @@ costs no AI credits. Run it **after each build phase and before you call a game 
   on the Start New Game page). Draft and directLink apply at once. `publish` does not publish: it **submits the game for review**,
   the MultiBit owner approves it (then it is listed) or sends it back with notes (`get_game_info` shows them), and the game keeps
   its level meanwhile. Say exactly that to the user, never "published". For sharing a playtest, `directLink` is enough.
+
+## 7b. The user's own front end (MultiBit SDK)
+
+Use this when the user wants their own web page, app or existing game to run on a MultiBit game's rules: "use my own front end",
+"headless", "connect my page to MultiBit", "an SDK". The MultiBit game holds the rules and the saves; their page draws them.
+
+**Say this once, plainly:** the SDK is a **preview** (anything may change), it is **not on npm**, and the public repository
+may be behind the newest fixes and features.
+
+**What it covers:** guest players and saves, travel, actions (produce, buy, sell, harvest, craft, build, upgrade, research, learn,
+open, quest turn-in), timed actions with collect, pick up and drop, fights (the player's moves and the foes' turns), stats such as
+Health and XP, quest stages, story names. **Not yet:** playing or answering stories (choices), fleeing a fight, looking inside
+chests, equipping gear, travel by map. End Turn exists but is unproven on a live game. Tell the user before they design around a gap.
+The clone's `packages/sdk/README.md` and `AGENTS.md` describe **that copy**: what they do not list is not in it (an older copy may
+lack fights, quests, stats, and pick up and drop). Where they disagree with this section, they win.
+
+**Steps**
+
+1. **Get the SDK:** `git clone https://github.com/krubbagit/multibit-sdk`, then `npm install` and `npm run build` in it (Node 20
+   or later). The one-file browser build is `packages/sdk/dist/multibit.global.js` (it defines `window.MultiBit`); copy it into the
+   user's project, for example `lib/multibit.global.js`, and note the SDK commit beside it. Read `packages/sdk/AGENTS.md`,
+   `packages/sdk/README.md` and, if the clone has it, `docs/static-site-guide.md` before writing code.
+2. **Make the game readable by guests:** `update_game_details` with publish level `directLink` (ask first; it lets anyone with the
+   game id play). The SDK cannot read a draft game.
+3. **Make the contract**, the game's rules by name in one file the page reads:
+   `node packages/sdk/bin/multibit.mjs contract <gameConfigId> --format json --out <project>/multibit.contract.json`.
+   Make it again after every change to the game's rules, and say so to the user: a page with an old contract offers actions the
+   game no longer has.
+4. **Wire it in:** `<script src="./lib/multibit.global.js"></script>` before the page's own script, then
+   `const client = MultiBit.createClient({ contract }); await client.players.guest(); const save = await client.saves.latestOrNew();`
+   The guest and its token are kept in this browser's local storage, per game: another browser or cleared storage is another player.
+   Put no key, password or server code in the page; it needs only the game id (inside the contract).
+5. **Draw from `save` after every call, never from numbers typed into the page:** `save.place`, `save.navs()`, `save.available()`,
+   `save.inventory.list('player' | 'place' | 'shop')`, `save.player.stats`, `save.processes`. Names, prices, rewards and durations
+   for display come from the contract.
+6. **Check it against the server** before calling it done: after an action, the page's numbers must equal the save's
+   (`GET /api/GameState/{id}` with the guest's token).
+
+**Rules that playing real games taught us**
+
+- A refusal is a normal result: `status: 'failed'` with `reason.message` in words a player can read; show it. A call that itself
+  failed (offline, signed out, server trouble) throws a `BackendError`; catch it and offer "Try again". Never fall back to
+  made-up numbers.
+- After a `failed` result call `await save.catchUp()` and draw again: the page's numbers may have been old (the player spent the
+  money in another tab).
+- One request at a time: disable the buttons while a call runs.
+- A quantity larger than the stock is refused, not cut down.
+- A timed action answers `active`; show it from `save.processes`. When one is `due`, call `save.collect(id)`: at once, or from a
+  button when `needsCollect` is set.
+- Things on the ground: a change with `at: 'place'` is not in the bag. Offer `save.pickUp(item)`.
+- Fights: `save.foes()` is not empty while the player is fighting; look after every call, foes can attack on arrival. Run one of the
+  player's `CombatMove` actions with `{ target: foe.id }`, then, if a foe is left, call `save.foeTurn()`: the server does not move
+  the foes by itself. Hide travel during a fight. A foe's move with `result.place` set means the player was beaten and moved there.
+- Quests are bag items: `name` is the stage, `done` marks a finished one; the turn-in is a `Complete` action.
+  `result.finished` names what a call finished (quest stages, achievements, foes); achievements are told only there.
+- Stories: `save.stories()` and `result.stories` give names; the SDK cannot play one. Offer a story item's own action once, and
+  remember that it ran.
+
+**Where it may run:** the page's address (its origin) must be on MultiBit's allowed list, or every call fails in the browser with a
+CORS error. For a user's page that is `http://localhost:5173` while building (serve the folder with any static server on that port),
+and the MultiBit sites (such as `https://multibit.games`). Another address needs the MultiBit team to add it; tell the user that
+before they plan where to host.
+
+**The user's build:** when you gather or list its files, include `lib/multibit.global.js`, its version note and
+`multibit.contract.json`, and record the game id and the SDK commit, so the next session can regenerate the contract and update
+the SDK. If the SDK gets in the way (a missing call, a wrong result), send it with `report_build_issue` like any other tool
+problem (section 8).
 
 ## 8. Build reports to MultiBit
 
