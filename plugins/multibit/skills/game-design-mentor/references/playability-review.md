@@ -16,8 +16,22 @@ Call `review_game_balance` with the `gameConfigId`. Read the report like this:
 - **A Blocker concerns that one quest,** not the whole game.
 - **"No findings" does not mean the game is balanced.** The tool reads the rules, it does not play, and it assumes the
   best case. Whether something is fun, fair or affordable in time is still yours to judge.
+- **New notes.** `produced_never_read`: the game gives an item that no workflow, buff or HUD row uses (the player may still see it).
+  `deadline_in_text`: a quest or achievement text mentions a turn, and the engine has no turn limit; the note lists automatic
+  workflows that work against the goal. `recurring_cost`: while its conditions hold, an automatic workflow takes something from a player who
+  has an item, and no action takes that item away. Something else may still end the cost. All three may be
+  intended. `impossible_requirement` also reports a workflow that needs more copies than the whole game holds.
+- **`ESTIMATES (models, not facts)`** (`tries_for_item`): runs of one workflow until a random item is there, at a 50, 90 and 99
+  percent chance, under the assumptions printed with it. It is arithmetic on the odds, not a fact about play. It does not give turns
+  or minutes. Quote it as an estimate.
+- **`PLAY DATA` and `Saves:` lines:** counts from real saves, not causes. They show where to look, never why. First read the line that
+  says how many saves are older than the latest change. A low count can mean hard, hidden, skipped or that players left earlier.
+  Never tell the user that players "gave up". Below 10 players from outside the team nothing is shown.
+- **The tool cannot tell you** the earliest winning turn, whether an option is mandatory, or whether a deadline is enforced by
+  nothing. Do not claim any of these from a report. Trace by hand, and confirm by playing.
 - **`NOT CHECKED` and `NOT MODELLED` are your list for the trace by hand.** Prices and the order in which things are
-  used up are always on it; fights, cooldowns, waiting times, action slots and odds when the game uses them.
+  used up are always on it; fights, cooldowns, waiting times, action slots, turn counts and odds without an estimate when the game
+  uses them.
 - **To doubt or understand a finding,** call the tool again with `target` set to the component: it lists everything that
   gives it, reads it or changes its stats, and whether each one runs. `check` narrows the report to one check.
 - **Places:** travel is authored with nav components. A place no nav component or travel action leads to is reported,
