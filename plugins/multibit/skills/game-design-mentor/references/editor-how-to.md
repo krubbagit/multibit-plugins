@@ -113,7 +113,7 @@ Players then tap a Build card and a tile to build there. Settle the grid before 
 5. **Settings** opens the dialog again. It also names buildable components that are not unique: those stack up on one tile.
 
 **A picture for things under construction** (one for the whole game): the admin's **Edit User Interface** page, **Construction Picture**, then **Save
-Construction Picture**. A building's own sound plays once when a timed build of it finishes.
+Construction Picture**. Or ask Game Chat to set it; through the MCP tools it is `apply_image` with `targetType` `constructionImage`. A building's own sound plays once when a timed build of it finishes.
 
 ## Edit a component (property window)
 
@@ -178,7 +178,7 @@ There is no separate "new location" button. A new Place is made by adding an **E
   - **✕** removes the item from the shop.
 - **Let players sell an item:** property window, then **Add action**, then **Let players sell this**.
 - **Buildable:** drag a Structure or Container onto **Build Menu**, then set what it costs. If the player cancels a timed build, the
-  half-built item disappears and the cost is not refunded.
+  half-built item disappears and the cost is lost, except what **Back if canceled** (a percent on each used-up cost) returns.
 - **What the player starts with:** drag components onto **Starting Backpack**.
 
 ## Automatic actions and game mode
