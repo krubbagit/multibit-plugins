@@ -80,7 +80,8 @@ quest that cannot complete and a stat nothing raises; the others are yours to ch
   docs when unsure.
 - **Unaffordable:** a price larger than anything the player can earn before they need it, or currency that nothing
   awards.
-- **Draft content:** a draft workflow is hidden from players until published.
+- **Draft content:** a draft workflow is hidden from players until published. Exceptions, which the game client still
+  starts: a place's Travel from the map, the PlayStory of a story the player has, and Build, Learn and Research cards.
 - **Unattached story:** a story nothing plays, and no story choice or auto-continue leads to.
 - **Auto-continue loop:** stories that all auto-continue into each other in a ring (`get_story_graph` lists it as
   `auto-continue loop`). The player can never stop it; make one link a Choose One choice ("Watch again").
