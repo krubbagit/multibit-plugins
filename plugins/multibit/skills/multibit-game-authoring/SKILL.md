@@ -522,8 +522,11 @@ may be behind the newest fixes and features.
 
 **What it covers:** guest players and saves, travel, actions (produce, buy, sell, harvest, craft, build, upgrade, research, learn,
 open, quest turn-in), timed actions with collect, pick up and drop, fights (the player's moves and the foes' turns), stats such as
-Health and XP, quest stages, story names. **Not yet:** playing or answering stories (choices), fleeing a fight, looking inside
-chests, equipping gear, travel by map. End Turn exists but is unproven on a live game. Tell the user before they design around a gap.
+Health and XP, quest stages, story names, chests (look inside, put in, take out), equipping gear in slots (worn gear can raise a
+stat's maximum), and for a 3D front end walking from place to place, a saved position and a small data blob kept with the save.
+**Not yet:** playing or answering stories (choices), fleeing a fight, equipping companions, travel by map. End Turn exists but is
+unproven on a live game. A 3D game's own settings (the 3D switch, heights, a place's origin and size, slot counts, stat-maximum
+bonuses) cannot be authored through Game Chat yet. Tell the user before they design around a gap.
 The clone's `packages/sdk/README.md` and `AGENTS.md` describe **that copy**: what they do not list is not in it (an older copy may
 lack fights, quests, stats, and pick up and drop). Where they disagree with this section, they win.
 
