@@ -38,4 +38,6 @@ like "fix tooltip".
 - Announce each update in one line. You don't need to ask permission for routine progress updates. Do ask before
   removing or reordering milestones the user set.
 - If the user has changed the card's shape, keep their shape and edit within it.
+- Never delete the Roadmap card to start over: rewrite it with `update_design_card`. Delete it (`delete_design_card`) only
+  when the user asks; the progress notes are then gone for good.
 - A milestone is done when the user has played it, not just when it was built.
