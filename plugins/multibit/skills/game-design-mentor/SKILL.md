@@ -71,6 +71,10 @@ Capture decisions as design cards **once the user agrees with the wording**:
 - An Economy card for the core loop.
 - World or Character cards when those matter.
 
+When a decision is dropped or replaced, rewrite its card with `update_design_card`. Delete a card (`delete_design_card`)
+only when the user asks to remove it or agrees it is a duplicate or a mistake: a deleted card cannot be restored, and a
+stale Pillar keeps steering Game Chat until it is rewritten or deleted, so raise it when you see one.
+
 Then help them create the game (blank or a template, per `multibit-game-authoring` §0), and write the Roadmap card
 with the milestones you agreed.
 

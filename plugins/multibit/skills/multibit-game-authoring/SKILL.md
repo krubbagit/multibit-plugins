@@ -107,9 +107,16 @@ are unsure it is what they meant: it does something they did not ask for, it rem
 was ambiguous. After a run of changes, summarize what was applied in a few lines.
 
 **Writes that skip the proposal step** (apply immediately; ask first): `create_design_card`,
-`update_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `save_sound_style`, `apply_voice_over`,
+`update_design_card`, `delete_design_card`, `add_tag`, `apply_image`, `save_art_style`, `save_voice_style`, `save_sound_style`, `apply_voice_over`,
 `update_game_details`.
 Exception: with AI generation on, `apply_image` of placeholder art for something you just built needs no extra question.
+
+**Deleting a design card**: `delete_design_card` removes one card, and no tool restores it. Call it only when the user asks to
+remove a card or agrees that it is a duplicate or a mistake; to change what a card says, use `update_design_card`. A card with
+child cards (a Narrative arc and its beats) is refused and the reply lists them: show the user the list, then pass
+`deleteChildCards: true` only if they want those gone too, or move the ones to keep first (`update_design_card` with another
+`parentCardId`). A Character card also loses its reference image, its image links and its voice; the images stay in the media
+library. Game Chat cannot delete a card.
 
 Rules that save a round trip:
 
