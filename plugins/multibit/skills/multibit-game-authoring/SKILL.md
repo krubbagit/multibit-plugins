@@ -523,7 +523,8 @@ may be behind the newest fixes and features.
 **What it covers:** guest players and saves, travel, actions (produce, buy, sell, harvest, craft, build, upgrade, research, learn,
 open, quest turn-in), timed actions with collect, pick up and drop, fights (the player's moves and the foes' turns), stats such as
 Health and XP, quest stages, story names, chests (look inside, put in, take out), equipping gear in slots (worn gear can raise a
-stat's maximum), and for a 3D front end walking from place to place, a saved position and a small data blob kept with the save.
+stat's maximum), and for a 3D front end walking from place to place and a saved position. The page can keep its
+own small data with the save, and with one item that does not stack (a colour, a seed): for looks only, no rule reads it.
 **Not yet:** playing or answering stories (choices), fleeing a fight, equipping companions, travel by map. End Turn exists but is
 unproven on a live game. A 3D game's own settings (the 3D switch, heights, a place's origin and size, slot counts, stat-maximum
 bonuses) cannot be authored through Game Chat yet. Tell the user before they design around a gap.
