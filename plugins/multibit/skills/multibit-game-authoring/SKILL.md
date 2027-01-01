@@ -448,7 +448,8 @@ Voice-overs:
 ## 6. Locations and HUD
 
 - `preview_location` gives a link to a location; `includeImage: true` renders it with coordinates, and
-  `pins` checks candidate spots before you propose a placement.
+  `pins` checks candidate spots before you propose a placement. In a 3D game (`get_game_info` says `Positions: 3D (metres)`) there is no
+  link, picture or pins: it lists the items with their x,y,z in metres. The pixel, zone and tile advice below is for 2D games.
 - Give `scale` with x and y when placing. Scale 1 is one tile size wide (150 px unless the Location sets `tileSize`), whatever the picture's own size. Small props and exits often need
   0.3 to 0.5, characters 0.9 to 1. Then check `preview_location`.
 - `rotation` (degrees clockwise, -180 to 180) turns a placed item's art and click area; 90 makes a right-pointing arrow point
@@ -529,20 +530,21 @@ may be behind the newest fixes and features.
 
 **What it covers:** guest players and saves, travel, actions (produce, buy, sell, harvest, craft, build, upgrade, research, learn,
 open, quest turn-in), timed actions with collect, pick up and drop, fights (the player's moves and the foes' turns), stats such as
-Health and XP, quest stages, story names, chests (look inside, put in, take out), equipping gear in slots (worn gear can raise a
+Health and XP, quest stages, stories with their choices, travel to a place by name or id, chests (look inside, put in, take out), equipping gear in slots (worn gear can raise a
 stat's maximum), and for a 3D front end walking from place to place and a saved position. The page can keep its
 own small data with the save, and with one item that does not stack (a colour, a seed): for looks only, no rule reads it.
-**Not yet:** playing or answering stories (choices), fleeing a fight, equipping companions, travel by map. End Turn exists but is
-unproven on a live game. A 3D game's own settings (the 3D switch, heights, a place's origin and size, slot counts, stat-maximum
+**Not yet:** fleeing a fight, equipping companions, a list of a 2D game's places to draw a map from, more than one arrival marker
+for a place. No version for Unity or Godot. End Turn exists but is unproven on a live game. Game Chat places items in a 3D game (x, y, z and rotation, in metres), but a 3D game's own settings (the 3D switch, a place's origin and size, slot counts, stat-maximum
 bonuses) cannot be authored through Game Chat yet. Tell the user before they design around a gap.
 The clone's `packages/sdk/README.md` and `AGENTS.md` describe **that copy**: what they do not list is not in it (an older copy may
-lack fights, quests, stats, and pick up and drop). Where they disagree with this section, they win.
+lack stories, fights, quests, stats, and pick up and drop). Where they disagree with this section, they win.
 
 **Steps**
 
 1. **Get the SDK:** `git clone https://github.com/krubbagit/multibit-sdk`, then `npm install` and `npm run build` in it (Node 20
    or later). The one-file browser build is `packages/sdk/dist/multibit.global.js` (it defines `window.MultiBit`); copy it into the
-   user's project, for example `lib/multibit.global.js`, and note the SDK commit beside it. Read `packages/sdk/AGENTS.md`,
+   user's project, for example `lib/multibit.global.js`, and note the SDK commit beside it. For a game with stories also copy
+   `story.global.js`, `mb-timeline-player.js` and `THIRD-PARTY-NOTICES.md` from the same `dist` into the same folder. Read `packages/sdk/AGENTS.md`,
    `packages/sdk/README.md` and, if the clone has it, `docs/static-site-guide.md` before writing code.
 2. **Make the game readable by guests:** `update_game_details` with publish level `directLink` (ask first; it lets anyone with the
    game id play). The SDK cannot read a draft game.
@@ -552,6 +554,7 @@ lack fights, quests, stats, and pick up and drop). Where they disagree with this
    game no longer has.
 4. **Wire it in:** `<script src="./lib/multibit.global.js"></script>` before the page's own script, then
    `const client = MultiBit.createClient({ contract }); await client.players.guest(); const save = await client.saves.latestOrNew();`
+   With stories, `<script src="./lib/story.global.js"></script>` comes after the first script tag.
    The guest and its token are kept in this browser's local storage, per game: another browser or cleared storage is another player.
    Put no key, password or server code in the page; it needs only the game id (inside the contract).
 5. **Draw from `save` after every call, never from numbers typed into the page:** `save.place`, `save.navs()`, `save.available()`,
@@ -574,18 +577,33 @@ lack fights, quests, stats, and pick up and drop). Where they disagree with this
 - Things on the ground: a change with `at: 'place'` is not in the bag. Offer `save.pickUp(item)`.
 - Fights: `save.foes()` is not empty while the player is fighting; look after every call, foes can attack on arrival. Run one of the
   player's `CombatMove` actions with `{ target: foe.id }`, then, if a foe is left, call `save.foeTurn()`: the server does not move
-  the foes by itself. Hide travel during a fight. A foe's move with `result.place` set means the player was beaten and moved there.
+  the foes by itself. Hide travel during a fight: nothing refuses it, and the foes come along. A foe's move with `result.place` set means the player was beaten and moved there.
 - Quests are bag items: `name` is the stage, `done` marks a finished one; the turn-in is a `Complete` action.
   `result.finished` names what a call finished (quest stages, achievements, foes); achievements are told only there.
-- Stories: `save.stories()` and `result.stories` give names; the SDK cannot play one. Offer a story item's own action once, and
-  remember that it ran.
+- Stories: play them with `playStory(save, story, { mount })` (`MultiBitStory.playStory` with script tags), never with a player of
+  your own. It shows the choices, follows next stories and makes the trip of a Travel choice. Copy the example under "Stories" in
+  the SDK's README; it says which stories to play when. A copy without that section gives story names only.
+
+**Authoring for a page that plays stories** (details: `search_config_docs` "arrival marker own front end")
+
+- An arrival story whose choices give something or lead to a place must play the first time only. One that plays on every visit
+  gives nothing and makes no trip; the outcome lists such choices in `ungranted`.
+- **Arrival marker:** a Travel choice leads to a place, not to a spot. When the spot matters, make one ordinary component, such as
+  "Arrival Marker", and place it once in each place a story can lead to. It must not be something the player can pick up or use up.
+  Make the contract again and name its key: `createClient({ contract, arrivalMarker: 'arrivalMarker' })`. The page does not draw it;
+  the built-in player does. Make it an Interactable: a type that scenes do not show, such as Tracking, is not found.
+  Place it through Game Chat, in a 3D game too: "Place one Arrival Marker in Hall at x 1.25, y -0.5, z 0, rotation 90, in metres".
+  There x, y and z are metres from the place's origin, z is the height, and 0 and negatives are real positions; name the spot, Game Chat
+  does not choose one. One per place: to change the spot, ask to move that one, never add a second. Check it with `query_game_config`
+  startResources (`@1.25,-0.5,0`).
+- Check that the trip is allowed: a place that has map connections can be reached only from a place connected to it.
 
 **Where it may run:** the page's address (its origin) must be on MultiBit's allowed list, or every call fails in the browser with a
 CORS error. For a user's page that is `http://localhost:5173` while building (serve the folder with any static server on that port),
 and the MultiBit sites (such as `https://multibit.games`). Another address needs the MultiBit team to add it; tell the user that
 before they plan where to host.
 
-**The user's build:** when you gather or list its files, include `lib/multibit.global.js`, its version note and
+**The user's build:** when you gather or list its files, include `lib/multibit.global.js` (and the three story files), its version note and
 `multibit.contract.json`, and record the game id and the SDK commit, so the next session can regenerate the contract and update
 the SDK. If the SDK gets in the way (a missing call, a wrong result), send it with `report_build_issue` like any other tool
 problem (section 8).
