@@ -46,7 +46,8 @@ location), changed by **actions** (workflows) with rules (specs).
 | Quests and goals | Quest + Complete (required items/stats), Achievements, Tracking meters on the HUD |
 | "Return to the blacksmith to finish the quest" | A quest is turned in from the Journal, or to an **NPC**: the quest's Complete names who, per stage, and the player finishes it from that NPC's popup. NPCs only, not Interactables; the NPC must stand in a place |
 | Turn-based fights | Enemy + Agro/CombatMove; gear, skills, stats (Health, XP), loot on defeat |
-| Character growth | Skills (Learn), stats and buffs, gear with attributes, character classes |
+| Character growth | Skills (Learn), stats and buffs, gear with attributes, items that raise a stat's maximum, character classes |
+| Equipment that is worn: a tank on the back, two rings, a helmet | Equipment slots on the character, and gear that fits them; its bonuses count only while it is worn (`rsc.Character`, recipe "Give a character equipment slots") |
 | Randomness and loot | weighted outputs, chance, loot boxes |
 | A narrative adventure | Stories on locations and interactables, joined by story choices; locations unlocked by story choices, story items or quest items |
 | A win or an ending | a final Quest whose Complete awards an ending story |
@@ -57,6 +58,7 @@ location), changed by **actions** (workflows) with rules (specs).
 |---|---|---|
 | Real-time action, platforming, shooting, physics, reflex play | no movement or physics simulation; play is clicks on items | Turn-based combat with gear and skills; timed actions and cooldowns create tension |
 | Free movement around a map | scenes are fixed point-and-click places | Many small locations linked by travel; a world map of nodes |
+| A 3D world to walk through | the built-in player is 2D and draws no 3D; only a web page the user builds themselves (the MultiBit SDK) can show a game in 3D, with MultiBit as the rules and the saves | 2D scenes painted with depth, linked by travel; or, for a user who can build a 3D page, a game made with `is3d` (authoring skill, section 7b) |
 | Buildings larger than one tile, roads that join up, bonuses from neighbouring buildings, zoning | on a tile grid every building takes one tile and knows nothing about its neighbours; the angle is always 2:1 isometric | One-tile buildings with tall pictures; roads painted into the background with those tiles blocked; bonuses by how many of a building the place has |
 | Multiplayer, trading between players, leaderboards | single-player games | A rival or market simulated with NPC shops; personal goals and achievements |
 | Huge numbers (idle games past billions) | quantities stop at about 2.1 billion | Tier conversions (1,000 Watts → 1 Megawatt); prestige by research tiers |

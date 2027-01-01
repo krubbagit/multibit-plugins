@@ -89,7 +89,7 @@ something new playable. For each slice:
 2. Build it through the authoring flow (Game Chat proposal; approve it yourself when it matches what you agreed, and
    with AI generation on, give it placeholder art as you go). If the AI generation setting was never asked, ask before the
    first slice that needs art.
-3. Let them see it and try it. Early in a building session, offer the **Edit Mode link** (`open_game`, mode edit). It
+3. Let them see it and try it. Early in a building session, offer the **Edit Mode link** (`open_game`, mode edit; 2D games only). It
    follows changes from this chat within seconds, so they can watch the game take shape. Then ask them to play it:
    "Press ✕ to keep playing from where you are, or **From scratch** to try it as a new player. Click the herb patch
    twice, then brew. How did that feel?" Editor guidance is in `references/in-game-editor.md`.
