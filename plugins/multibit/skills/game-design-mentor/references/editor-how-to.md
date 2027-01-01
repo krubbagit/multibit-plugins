@@ -38,7 +38,7 @@ live only after the owner deploys BizTycoonWeb.)
 
 ## Getting in and around
 
-- **Open Edit Mode:** use the `open_game` link (mode edit), or while playing go to the game menu, then **Edit this
+- **Open Edit Mode** (2D games only): use the `open_game` link (mode edit), or while playing go to the game menu, then **Edit this
   Game**. Editing needs a verified MultiBit account in the game's organization.
 - **First edit of a session:** a **Heads up** dialog warns that editing refreshes the current game, so item counts and
   some stats may reset. Choose **Continue**.
@@ -146,6 +146,7 @@ Open it with **✎** on a palette tile, or **✎ Edit** on a selected item.
   the quest by tapping the NPC.
 - **Stats & capabilities**, then **Add a stat or capability…** Only unique items have stats.
 - **Buffs & modifiers**, then **Add buffs, modifiers**. The builder shows how the buff **Reads back:** as a sentence.
+  An item that raises a stat's maximum (a row such as **+60 Air max**) is made through Game Chat; here it can only be seen and removed.
 - **Done** closes the window. **Advanced…** opens the full admin editor.
 
 ## New location (Place) and the way there

@@ -7,7 +7,7 @@ do everything through chat.
 ## The link
 
 `open_game` gives a one-click link. It works once and expires after 10 minutes, so ask for a new one rather than
-reusing an old link.
+reusing an old link. For a 3D game only mode `media` gives a link: Edit Mode and the MultiBit player do not draw 3D.
 
 - **mode `edit` (default):** opens the game in Edit Mode at the player's current location. It **follows changes made
   in this chat within seconds**, so the user can keep the tab open beside the chat and watch components appear, art
